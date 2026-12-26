@@ -40,6 +40,10 @@ TS_TEMPLATE = """# --- 可选: Tailscale 组网（默认注释不起用；取消
 
 """
 
+def must_replace(text, old, new, label):
+    assert old in text, f"anchor missing: {label}"
+    return text.replace(old, new, 1)
+
 def self_check(text):
     import re
     assert '“' not in text and '”' not in text, "curly quotes found"
@@ -49,6 +53,23 @@ def self_check(text):
         assert need in secs, f"missing section {need}"
     assert 'policy-path=你的订阅地址' in text, "subscription placeholder missing"
     assert 'http://' not in ''.join(l for l in text.splitlines() if 'policy-path' in l), "real subscription leaked"
+    assert 'skip-server-cert-verify = false' in text, "MITM cert verify must stay false"
+    assert 'skip-server-cert-verify = true' not in text, "MITM cert verify true leaked"
+    # every rule target group must exist; every policy-regex-filter must compile
+    pg = re.search(r'\[Proxy Group\](.*?)(?=\n\[)', text, re.S).group(1)
+    groups = set(re.findall(r'^([^#\n=]+?) =', pg, re.M))
+    for pat in re.findall(r'policy-regex-filter=([^,\n]+)', pg):
+        re.compile(pat)
+    rule = re.search(r'\[Rule\](.*?)(?=\n\[)', text, re.S).group(1)
+    builtin = {'DIRECT','REJECT','REJECT-NO-DROP','REJECT-DROP'}
+    for line in rule.splitlines():
+        line=line.strip()
+        if not line or line.startswith('#'): continue
+        parts=[p.strip() for p in line.split(',')]
+        target=parts[-1]
+        if target in ('extended-matching','pre-matching','dns-failed','no-resolve'):
+            target=parts[-2]
+        assert target in groups or target in builtin, f"rule target group missing: {target} in {line}"
 
 def main(src, dst):
     en = open(src).read()
@@ -71,22 +92,23 @@ def main(src, dst):
     anchor = '# > 适用版本：iOS / macOS 的 Surge 6\n'
     assert anchor in out, "applicable-version anchor missing"
     out = out.replace(anchor, anchor + info, 1)
-    out = out.replace('Rules/GlobalMedia.list,GlobalMedia', 'Rules/GlobalMedia.list,Media', 1)
+    out = must_replace(out, 'Rules/GlobalMedia.list,GlobalMedia', 'Rules/GlobalMedia.list,Media', 'media rename')
     out = out.replace('# > Telegram\nRULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Telegram.list,Telegram',
         '# > Google\nRULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Google.list,Google\n# > Telegram\nRULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Telegram.list,Telegram', 1)
-    out = out.replace('[Host]\n', '[Host]\n# > 本地内网自定义 Host 可直接写在此处\n', 1)
+    out = must_replace(out, '[Host]\n', '[Host]\n# > 本地内网自定义 Host 可直接写在此处\n', 'host hint')
     import re as _re; out = _re.sub(r'\n{3,}', '\n\n', out)
-    out = out.replace('always-real-ip = ', 'always-real-ip = *.10099.com.cn, *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, ', 1)
-    out = out.replace('# > 深巷有喵的「Surge_EN」配置', '# > 𝑀𝑎𝑡𝑐ℎ的「Surge_Nex」配置', 1)
+    out = must_replace(out, 'always-real-ip = ', 'always-real-ip = *.10099.com.cn, *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, ', 'always-real-ip')
+    out = must_replace(out, '# > 深巷有喵的「Surge_EN」配置', '# > 𝑀𝑎𝑡𝑐ℎ的「Surge_Nex」配置', 'title')
     import datetime as _dt
     _today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))).strftime('%Y-%m-%d')
     out = re.sub(r'# > 日期：[\d-]+', '# > 日期：' + _today, out, count=1)
     out = re.sub(r'# > 版本：([\d.]+)', r'# > 底版版本：\1', out, count=1)
-    out = out.replace('# > 配置作者：https://github.com/Rabbit-Spec/Surge', '# > 配置作者：https://github.com/Nexhk/SurgeNex（底版 Rabbit-Spec Surge-EN）', 1)
+    out = must_replace(out, '# > 配置作者：https://github.com/Rabbit-Spec/Surge', '# > 配置作者：https://github.com/Nexhk/SurgeNex（底版 Rabbit-Spec Surge-EN）', 'author')
     out = out.replace('# > HTTP API & Web 面板（默认关闭）',
         '# > HTTP API & Web 面板（默认关闭；开启 MCP 见下方 [General] 末尾可选模板，http-api 与 http-api-mcp 取消注释后此处可改 true 开面板）', 1)
     assert '\n[Proxy Group]' in out, "proxy group section anchor missing"
     out = out.replace('\n[Proxy Group]', '\n' + MCP_TEMPLATE + '\n' + TS_TEMPLATE + '[Proxy Group]', 1)
+    out = must_replace(out, 'skip-server-cert-verify = true', 'skip-server-cert-verify = false', 'mitm cert verify')
     self_check(header + out)
     open(dst, 'w').write(header + out)
 if __name__ == '__main__':
