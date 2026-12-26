@@ -16,7 +16,7 @@ if (!url || !/^https?:\/\//.test(url) || url.includes('example.com') || url.incl
     const content = (res && res.content) || '';
     if (!content) { $notification.post('SurgeNex 订阅', '读取配置失败', JSON.stringify(res).slice(0, 120)); finish('订阅填入', '读取配置失败', false); return; }
     if (content.includes('policy-path=' + url)) { finish('订阅已填入', '节点自动拉取中', true); return; }
-    const next = content.replace(/policy-path=[^,\s]+/, 'policy-path=' + url);
+    const next = content.replace(/policy-path=[^,\s]+/, () => 'policy-path=' + url);
     if (next === content) { $notification.post('SurgeNex 订阅', '未找到 policy-path', '请确认使用 SurgeNex 主配置'); finish('订阅填入', '未找到 policy-path', false); return; }
     $httpAPI('POST', '/v1/profiles/section', { name: 'Proxy Group', content: next, revision: res.revision }, (r2) => {
       if (r2 && !r2.error) { $notification.post('SurgeNex 订阅', '订阅已写入', '节点将自动拉取'); finish('订阅已填入', '节点自动拉取中', true); }
