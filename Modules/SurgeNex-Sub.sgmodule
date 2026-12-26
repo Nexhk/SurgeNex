@@ -1,4 +1,5 @@
 #!name=SurgeNex 订阅填入
+#!category=SurgeNex
 #!desc=填入机场订阅链接，自动写入主配置
 #!arguments=订阅地址:请粘贴机场订阅链接
 #!arguments-desc=在上方填入你的机场订阅链接，保存后自动写入主配置，节点自动拉取
