@@ -10,7 +10,7 @@ jobs:
   track:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Fetch upstream
         run: curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors https://raw.githubusercontent.com/Rabbit-Spec/Surge/master/Conf/Spec/Surge-EN.conf -o /tmp/Surge-EN.conf
       - name: Compare and merge
@@ -44,4 +44,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue create --title "上游合并失败 $(date +%F)" --body "Rabbit-Spec Surge-EN 有更新但自动合并失败（锚点对不上），需要人工处理。运行记录: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -z "$(gh issue list --state open --search '上游合并失败 in:title' --json number --jq '.[0].number')" ]; then
+            gh issue create --title "上游合并失败 $(date +%F)" --body "Rabbit-Spec Surge-EN 有更新但自动合并失败（锚点对不上），需要人工处理。运行记录: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
