@@ -1,4 +1,5 @@
 #!name=SurgeNex 自定义分流
+#!category=SurgeNex
 #!desc=填入自己的规则清单地址，自动加入自定义分流
 #!arguments=规则地址:请粘贴规则清单地址
 #!arguments-desc=填入规则清单的基础地址（不带文件名），清单需含 direct.list / us.list / proxy.list / reject.list / reject-ip.list
