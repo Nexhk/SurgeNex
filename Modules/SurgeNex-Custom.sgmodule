@@ -8,6 +8,6 @@
 DOMAIN-SUFFIX,workers.dev,Proxy
 RULE-SET,{{{规则地址}}}/reject-ip.list,REJECT-NO-DROP
 RULE-SET,{{{规则地址}}}/reject.list,REJECT-NO-DROP
-RULE-SET,{{{规则地址}}}/us.list,美国节点
+RULE-SET,{{{规则地址}}}/us.list,🇺🇸 United States
 RULE-SET,{{{规则地址}}}/proxy.list,Proxy
 RULE-SET,{{{规则地址}}}/direct.list,DIRECT
