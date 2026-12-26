@@ -124,6 +124,14 @@ flowchart LR
 
 ---
 
+### 来源与归属
+
+- 主配置底版为 Rabbit-Spec 的 Surge-EN，仓库内 `upstream/Surge-EN.conf` 为其副本，仅作自动合并的对照基线，版权归原作者。
+- 规则集来源：Rabbit-Spec Surge 规则、墨鱼 Ai 规则（与 Rabbit AIGC 合并去重）、Sukka ruleset.skk.moe、blackmatrix7 ios_rule_script（WeChat 规则）、ddgksf2013 Unbreak 规则。各规则版权归原作者，本仓库仅引用与合并。
+- 本仓库自研部分：合并脚本、订阅填入模块、自定义分流模块、一键部署页。
+
+---
+
 # 免责声明
 
 - 本仓库内容仅为个人自用备份与学习研究，不保证合法性、准确性、完整性和有效性，请自行判断。
