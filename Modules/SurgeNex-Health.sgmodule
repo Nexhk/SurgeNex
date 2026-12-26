@@ -1,7 +1,0 @@
-#!name=SurgeNex 机场健康
-#!category=SurgeNex
-#!desc=按地区显示节点可用率与最低延迟（原型）
-[Panel]
-机场健康 = script-name=机场健康, update-interval=600
-[Script]
-机场健康 = type=generic, timeout=30, script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/airport-health.js?v=2
