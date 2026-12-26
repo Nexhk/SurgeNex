@@ -2,21 +2,21 @@
 """Merge personal customizations onto Rabbit-Spec Surge-EN base -> SurgeNex.conf.
 Exits nonzero if upstream structure changed and merge anchors are missing."""
 import re, sys
-GROUPS = """Proxy = select, 香港节点, 美国节点, 日本节点, 韩国节点, 台湾节点, 新加坡节点, 我的节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Surge.png, category=GROUP
-Apple = select, DIRECT, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Apple_Arcade.png, category=GROUP
-AIGC = select, 美国节点, Proxy, 香港节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/ChatGPT.png, category=GROUP
-Google = select, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Google.png, category=GROUP
-Telegram = select, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Telegram.png, category=GROUP
-Netflix = select, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Netflix.png, category=GROUP
-Disney+ = select, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Disney.png, category=GROUP
-YouTube = select, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/YouTube.png, category=GROUP
-Spotify = select, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Spotify.png, category=GROUP
-TikTok = select, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/TikTok.png, category=GROUP
-BiliBili = select, DIRECT, 香港节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Bilibili.png, category=GROUP
-Media = select, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/GlobalMedia.png, category=GROUP
-Microsoft = select, DIRECT, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Windows.png, category=GROUP
-PayPal = select, DIRECT, Proxy, 香港节点, 美国节点, 日本节点, 韩国节点, 新加坡节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/PayPal.png, category=GROUP
-Game = select, DIRECT, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Game.png, category=GROUP"""
+GROUPS = """Proxy = select, 香港节点, 美国节点, 日本节点, 韩国节点, 台湾节点, 狮城节点, 我的节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Surge.png, category=Groups
+Apple = select, DIRECT, Proxy, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Apple_Arcade.png, category=Groups
+AIGC = select, 美国节点, Proxy, 香港节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/ChatGPT.png, category=Groups
+Google = select, Proxy, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Google.png, category=Groups
+Telegram = select, Proxy, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Telegram.png, category=Groups
+Netflix = select, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Netflix.png, category=Groups
+Disney+ = select, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Disney.png, category=Groups
+YouTube = select, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/YouTube.png, category=Groups
+Spotify = select, Proxy, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Spotify.png, category=Groups
+TikTok = select, Proxy, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/TikTok.png, category=Groups
+Bilibili = select, DIRECT, 香港节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Bilibili.png, category=Groups
+Media = select, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/GlobalMedia.png, category=Groups
+Microsoft = select, DIRECT, Proxy, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Windows.png, category=Groups
+PayPal = select, DIRECT, Proxy, 香港节点, 美国节点, 日本节点, 韩国节点, 狮城节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/PayPal.png, category=Groups
+Games = select, DIRECT, Proxy, 香港节点, 美国节点, 狮城节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Game.png, category=Groups"""
 REFS = """# > 规则修正/微信直连（防误杀，优先直连）
 RULE-SET,https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Rules/Unbreak.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/WeChat/WeChat.list,DIRECT
@@ -108,6 +108,9 @@ def main(src, dst):
         '# > HTTP API & Web 面板（默认关闭；开启 MCP 见下方 [General] 末尾可选模板，http-api 与 http-api-mcp 取消注释后此处可改 true 开面板）', 1)
     assert '\n[Proxy Group]' in out, "proxy group section anchor missing"
     out = out.replace('\n[Proxy Group]', '\n' + MCP_TEMPLATE + '\n' + TS_TEMPLATE + '[Proxy Group]', 1)
+    out = out.replace('新加坡节点','狮城节点').replace('category=SERVER','category=Regions').replace('category=SPEC','category=Nodes')
+    out = out.replace('Rules/BiliBili.list,BiliBili','Rules/BiliBili.list,Bilibili')
+    out = out.replace('Rules/Game.list,Game','Rules/Game.list,Games')
     out = must_replace(out, 'skip-server-cert-verify = true', 'skip-server-cert-verify = false', 'mitm cert verify')
     self_check(header + out)
     open(dst, 'w').write(header + out)
