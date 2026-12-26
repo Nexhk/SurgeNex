@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Merge personal customizations onto Rabbit-Spec Surge-EN base -> SurgeNex.conf.
+Exits nonzero if upstream structure changed and merge anchors are missing."""
+import re, sys
+GROUPS = """Proxy = select, 香港节点, 美国节点, 日本节点, 韩国节点, 台湾节点, 新加坡节点, 我的节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Surge.png, category=GROUP
+Apple = select, DIRECT, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Apple_Arcade.png, category=GROUP
+AIGC = select, 美国节点, Proxy, 香港节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/ChatGPT.png, category=GROUP
+Google = select, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Google.png, category=GROUP
+Telegram = select, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Telegram.png, category=GROUP
+Netflix = select, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Netflix.png, category=GROUP
+Disney+ = select, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Disney.png, category=GROUP
+YouTube = select, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/YouTube.png, category=GROUP
+Spotify = select, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Spotify.png, category=GROUP
+TikTok = select, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/TikTok.png, category=GROUP
+BiliBili = select, DIRECT, 香港节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Bilibili.png, category=GROUP
+Media = select, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/GlobalMedia.png, category=GROUP
+Microsoft = select, DIRECT, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Windows.png, category=GROUP
+PayPal = select, DIRECT, Proxy, 香港节点, 美国节点, 日本节点, 韩国节点, 新加坡节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/PayPal.png, category=GROUP
+Game = select, DIRECT, Proxy, 香港节点, 美国节点, 新加坡节点, 日本节点, 台湾节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Game.png, category=GROUP"""
+REFS = """# > 规则修正/微信直连（防误杀，优先直连）
+RULE-SET,https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Rules/Unbreak.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/WeChat/WeChat.list,DIRECT
+# > 自定义分流（远程规则集，改 Rules/ 下 .list 即可，Surge 自动拉取）
+# > GitHub（固定美国出口）
+RULE-SET,https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Rules/GitHub.list,美国节点"""
+
+MCP_TEMPLATE = """# --- 可选: MCP / HTTP API（默认注释不起用；取消 # 并填自己的密钥，勿公开）---
+# http-api = 你的HTTP_API密钥@0.0.0.0:6171
+# http-api-tls = false
+# http-api-mcp = true
+"""
+TS_TEMPLATE = """# --- 可选: Tailscale 组网（默认注释不起用；取消 # 并填自己的 auth-key）---
+# [Proxy]
+# My Tailnet = tailscale, section-name=my-tailnet
+#
+# [Tailscale my-tailnet]
+# auth-key = tskey-auth-你的auth-key
+# hostname = surge-iphone
+# allow-peer-access = true
+
+"""
+
+def self_check(text):
+    import re
+    assert '“' not in text and '”' not in text, "curly quotes found"
+    secs = re.findall(r'^\[([^\]]+)\]', text, re.M)
+    assert len(secs) == len(set(secs)), f"duplicate sections: {secs}"
+    for need in ['General','Proxy Group','Rule','Host','URL Rewrite','MITM']:
+        assert need in secs, f"missing section {need}"
+    assert 'policy-path=你的订阅地址' in text, "subscription placeholder missing"
+    assert 'http://' not in ''.join(l for l in text.splitlines() if 'policy-path' in l), "real subscription leaked"
+
+def main(src, dst):
+    en = open(src).read()
+    out, n = re.subn(r'Proxy = select.*?Game = select[^\n]*\n', GROUPS + '\n', en, count=1, flags=re.S)
+    assert n == 1, "proxy group anchor missing"
+    assert 'policy-path=' in out, "policy-path anchor missing"
+    out = re.sub(r'policy-path=[^,\n]*', 'policy-path=你的订阅地址, update-interval=86400', out, count=1)
+    assert '[Rule]\n' in out, "rule anchor missing"
+    out = out.replace('[Rule]\n', '[Rule]\n' + REFS + '\n', 1)
+    anchor = 'RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/AIGC.list,AIGC'
+    assert anchor in out, "AIGC rule anchor missing"
+    out = out.replace(anchor, 'RULE-SET,https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Rules/AIGC.list,AIGC,extended-matching', 1)
+    # drop duplicate AIGC comment if base already had one right before
+    out = out.replace('# > AIGC', '# > AIGC（Rabbit + 墨鱼 Ai 合并去重，仓库每日自动同步）')
+    ver = re.search(r'版本：([\d.]+)', en)
+    header = "" + ("# SurgeNex - 基于 Rabbit-Spec Surge-EN v%s 底版 + 个人自定义\n"
+              "# 底版: https://github.com/Rabbit-Spec/Surge/blob/Master/Conf/Spec/Surge-EN.conf\n"
+              "# 使用: 把 policy-path=你的订阅地址 换成自己的订阅地址; MITM 证书在 Surge 内生成\n\n") % (ver.group(1) if ver else '?')
+    out = out.replace('Rules/GlobalMedia.list,GlobalMedia', 'Rules/GlobalMedia.list,Media', 1)
+    out = out.replace('# > Telegram\nRULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Telegram.list,Telegram',
+        '# > Google\nRULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Google.list,Google\n# > Telegram\nRULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Telegram.list,Telegram', 1)
+    out = out.replace('[Host]\n', '[Host]\n# > 本地内网自定义 Host 可直接写在此处\n', 1)
+    import re as _re; out = _re.sub(r'\n{3,}', '\n\n', out)
+    out = out.replace('always-real-ip = ', 'always-real-ip = *.10099.com.cn, *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn, ', 1)
+    out = out.replace('# > 深巷有喵的「Surge_EN」配置', '# > 𝑀𝑎𝑡𝑐ℎ的「Surge_Nex」配置', 1)
+    import datetime as _dt
+    _today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))).strftime('%Y-%m-%d')
+    out = re.sub(r'# > 日期：[\d-]+', '# > 日期：' + _today, out, count=1)
+    out = re.sub(r'# > 版本：([\d.]+)', r'# > 底版版本：\1', out, count=1)
+    out = out.replace('# > 配置作者：https://github.com/Rabbit-Spec/Surge', '# > 配置作者：https://github.com/Nexhk/SurgeNex（底版 Rabbit-Spec Surge-EN）', 1)
+    out = out.replace('# > HTTP API & Web 面板（默认关闭）',
+        '# > HTTP API & Web 面板（默认关闭；开启 MCP 见下方 [General] 末尾可选模板，http-api 与 http-api-mcp 取消注释后此处可改 true 开面板）', 1)
+    assert '\n[Proxy Group]' in out, "proxy group section anchor missing"
+    out = out.replace('\n[Proxy Group]', '\n' + MCP_TEMPLATE + '\n' + TS_TEMPLATE + '[Proxy Group]', 1)
+    self_check(header + out)
+    open(dst, 'w').write(header + out)
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])
