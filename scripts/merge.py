@@ -113,7 +113,7 @@ def main(src, dst):
     out = out.replace('新加坡节点','狮城节点').replace('category=SERVER','category=Regions').replace('category=SPEC','category=Nodes')
     out = out.replace('Rules/BiliBili.list,BiliBili','Rules/BiliBili.list,Bilibili')
     out = out.replace('Rules/Game.list,Game','Rules/Game.list,Games')
-    out = must_replace(out, 'icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Netflix.png', 'icon-url=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/icons/Netflix2.png', 'icon Netflix')
+    out = must_replace(out, 'icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Netflix.png', 'icon-url=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/icons/Netflix3.png', 'icon Netflix')
     out = must_replace(out, 'skip-server-cert-verify = true', 'skip-server-cert-verify = false', 'mitm cert verify')
     self_check(header + out)
     open(dst, 'w').write(header + out)
