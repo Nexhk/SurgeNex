@@ -2,12 +2,10 @@
 #!category=SurgeNex
 #!desc=填入自己的规则清单地址，自动加入自定义分流
 #!arguments=规则地址:请粘贴规则清单地址
-#!arguments-desc=填入规则清单的基础地址（不带文件名），清单需含 direct.list / us.list / proxy.list / reject.list / reject-ip.list
+#!arguments-desc=填入规则清单的基础地址（不带文件名），清单需含 direct.list / us.list / proxy.list
 
 [Rule]
 DOMAIN-SUFFIX,workers.dev,Proxy
-RULE-SET,{{{规则地址}}}/reject-ip.list,REJECT-NO-DROP
-RULE-SET,{{{规则地址}}}/reject.list,REJECT-NO-DROP
 RULE-SET,{{{规则地址}}}/us.list,美国节点
 RULE-SET,{{{规则地址}}}/proxy.list,Proxy
 RULE-SET,{{{规则地址}}}/direct.list,DIRECT
