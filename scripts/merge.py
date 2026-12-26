@@ -22,7 +22,9 @@ RULE-SET,https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Rules/Unbreak.lis
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/WeChat/WeChat.list,DIRECT
 # > 自定义分流（远程规则集，改 Rules/ 下 .list 即可，Surge 自动拉取）
 # > GitHub（固定美国出口）
-RULE-SET,https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Rules/GitHub.list,美国节点"""
+RULE-SET,https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Rules/GitHub.list,美国节点
+# > Google Voice（固定美国出口）
+RULE-SET,https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Rules/GoogleVoice.list,美国节点"""
 
 MCP_TEMPLATE = """# --- 可选: MCP / HTTP API（默认注释不起用；取消 # 并填自己的密钥，勿公开）---
 # http-api = 你的HTTP_API密钥@0.0.0.0:6171
