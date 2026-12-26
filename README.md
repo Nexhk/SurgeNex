@@ -59,10 +59,10 @@ flowchart LR
 | Google | 谷歌服务 |
 | Telegram | 电报 |
 | Netflix / Disney+ / YouTube / Spotify / TikTok | 流媒体，香港优先 |
-| BiliBili | 哔哩哔哩，直连优先 |
+| Bilibili | 哔哩哔哩，直连优先 |
 | Media | 国外媒体 |
-| Microsoft / PayPal / Game | 微软 / 贝宝 / 游戏平台，直连优先 |
-| 香港 / 美国 / 日本 / 台湾 / 韩国 / 新加坡节点 | Smart 智能选路，按节点名正则分组 |
+| Microsoft / PayPal / Games | 微软 / 贝宝 / 游戏平台，直连优先 |
+| 香港 / 美国 / 日本 / 台湾 / 韩国 / 狮城节点 | Smart 智能选路，按节点名正则分组（狮城 = 新加坡） |
 
 > 节点名需含地区关键词（香港/HK、美国/US 等），Smart 组按正则自动分组。
 
