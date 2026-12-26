@@ -64,9 +64,12 @@ def main(src, dst):
     # drop duplicate AIGC comment if base already had one right before
     out = out.replace('# > AIGC', '# > AIGC（Rabbit + 墨鱼 Ai 合并去重，仓库每日自动同步）')
     ver = re.search(r'版本：([\d.]+)', en)
-    header = "" + ("# SurgeNex - 基于 Rabbit-Spec Surge-EN v%s 底版 + 个人自定义\n"
-              "# 底版: https://github.com/Rabbit-Spec/Surge/blob/Master/Conf/Spec/Surge-EN.conf\n"
-              "# 使用: 把 policy-path=你的订阅地址 换成自己的订阅地址; MITM 证书在 Surge 内生成\n\n") % (ver.group(1) if ver else '?')
+    header = ""
+    info = ("# > SurgeNex - 基于 Rabbit-Spec Surge-EN v%s 底版 + 个人自定义\n"
+            "# > 底版: https://github.com/Rabbit-Spec/Surge/blob/Master/Conf/Spec/Surge-EN.conf\n"
+            "# > 使用: 把 policy-path=你的订阅地址 换成自己的订阅地址; MITM 证书在 Surge 内生成\n") % (ver.group(1) if ver else '?')
+    assert 'show-error-page-for-reject = true\n' in out, "show-error anchor missing"
+    out = out.replace('show-error-page-for-reject = true\n', 'show-error-page-for-reject = true\n' + info, 1)
     out = out.replace('Rules/GlobalMedia.list,GlobalMedia', 'Rules/GlobalMedia.list,Media', 1)
     out = out.replace('# > Telegram\nRULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Telegram.list,Telegram',
         '# > Google\nRULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Google.list,Google\n# > Telegram\nRULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Telegram.list,Telegram', 1)
