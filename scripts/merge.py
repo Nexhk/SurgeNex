@@ -57,6 +57,8 @@ def self_check(text):
     assert 'http://' not in ''.join(l for l in text.splitlines() if 'policy-path' in l), "real subscription leaked"
     assert 'skip-server-cert-verify = false' in text, "MITM cert verify must stay false"
     assert 'skip-server-cert-verify = true' not in text, "MITM cert verify true leaked"
+    assert 'dns-server = 223.5.5.5, 119.29.29.29' in text, "dns-server custom missing"
+    assert 'encrypted-dns-server = https://223.5.5.5/dns-query, https://doh.pub/dns-query' in text, "DoH custom missing"
     # every rule target group must exist; every policy-regex-filter must compile
     pg = re.search(r'\[Proxy Group\](.*?)(?=\n\[)', text, re.S).group(1)
     groups = set(re.findall(r'^([^#\n=]+?) =', pg, re.M))
@@ -115,6 +117,8 @@ def main(src, dst):
     out = out.replace('Rules/Game.list,Game','Rules/Game.list,Games')
     out = must_replace(out, 'icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Netflix.png', 'icon-url=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/icons/Netflix3.png', 'icon Netflix')
     out = must_replace(out, 'skip-server-cert-verify = true', 'skip-server-cert-verify = false', 'mitm cert verify')
+    out = must_replace(out, 'dns-server = system, 223.5.5.5, 119.29.29.29', 'dns-server = 223.5.5.5, 119.29.29.29', 'dns-server')
+    out = must_replace(out, '# encrypted-dns-server = "机场的 DoH"', 'encrypted-dns-server = https://223.5.5.5/dns-query, https://doh.pub/dns-query', 'encrypted-dns-server')
     self_check(header + out)
     open(dst, 'w').write(header + out)
 if __name__ == '__main__':
