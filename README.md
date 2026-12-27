@@ -130,6 +130,10 @@ flowchart LR
 - 规则集来源：Rabbit-Spec Surge 规则、墨鱼 Ai 规则（与 Rabbit AIGC 合并去重）、Sukka ruleset.skk.moe、blackmatrix7 ios_rule_script（WeChat 规则）、ddgksf2013 Unbreak 规则。各规则版权归原作者，本仓库仅引用与合并。
 - 本仓库自研部分：合并脚本、订阅填入模块、自定义分流模块、一键部署页。
 
+### DNS 说明
+
+默认 `dns-server = 223.5.5.5, 119.29.29.29`，`encrypted-dns-server` 为阿里 + 腾讯国内 DoH：运营商看不到查询内容，查询记录集中在阿里/腾讯；DoH 不可达时无明文回退，captive portal（酒店/机场 WiFi 登录页）可能解析失败。境外用户建议改 `encrypted-dns-server = https://1.1.1.1/dns-query` 或注释掉该行恢复明文 DNS。
+
 ---
 
 # 免责声明
