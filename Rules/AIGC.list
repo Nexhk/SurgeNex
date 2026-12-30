@@ -8,6 +8,7 @@ DOMAIN,alkalimakersuite-pa.clients.google.com
 DOMAIN,alkalimakersuiteapplets.pa.clients.google.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.com.cdn.cloudflare.net
+DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity.static.usercontent.goog
 DOMAIN,api.github.com
 DOMAIN,api.inferera.com
@@ -249,6 +250,7 @@ DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,genspark.ai
 DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,grammarly.com
 DOMAIN-SUFFIX,grazie.ai
 DOMAIN-SUFFIX,grazie.aws.intellij.net
@@ -427,6 +429,7 @@ DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,stableaudio.com
 DOMAIN-SUFFIX,starling.zijieapi.com
 DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,stitch.google.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,suno.ai
