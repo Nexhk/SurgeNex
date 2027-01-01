@@ -85,6 +85,7 @@ async function routes(){
     if(!inside||!l||/^(?:#|;|\/\/)/.test(l))continue;
     const [type,v,target]=l.split(',').map(x=>x.trim());
     if(type==='FINAL'){rules.push({n:i+1,target:v,test:()=>true});break;}
+    if(type==='RULE-SET'&&/^Nex-/.test(v)){rules.push({n:i+1,target,test:()=>false});continue;}
     if(type==='RULE-SET'&&v==='LAN'){rules.push({n:i+1,target,test:matcher(['DOMAIN-SUFFIX,local'],false)});continue;}
     if(type==='RULE-SET'||type==='DOMAIN-SET')rules.push({n:i+1,target,url:v,plain:type==='DOMAIN-SET'});
     else if(/^DOMAIN(?:-SUFFIX|-KEYWORD|-WILDCARD)?$/.test(type))rules.push({n:i+1,target,test:matcher([l],false)});
