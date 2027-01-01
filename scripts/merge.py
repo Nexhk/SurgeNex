@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Merge personal customizations onto Rabbit-Spec Surge-EN base -> SurgeNex.conf.
+"""[历史脚本，2027-01-01 独立维护后停用，勿执行，会覆盖现行主配置]
+Merge personal customizations onto Rabbit-Spec Surge-EN base -> SurgeNex.conf.
 Exits nonzero if upstream structure changed and merge anchors are missing."""
 import re, sys
 GROUPS = """Proxy = select, 香港节点, 美国节点, 日本节点, 韩国节点, 台湾节点, 狮城节点, 我的节点, icon-url=https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Conf/icon/Surge.png, category=Groups
@@ -119,16 +120,6 @@ def main(src, dst):
     out = must_replace(out, 'skip-server-cert-verify = true', 'skip-server-cert-verify = false', 'mitm cert verify')
     out = must_replace(out, 'dns-server = system, 223.5.5.5, 119.29.29.29', 'dns-server = 223.5.5.5, 119.29.29.29', 'dns-server')
     out = must_replace(out, '# encrypted-dns-server = "机场的 DoH"', 'encrypted-dns-server = https://223.5.5.5/dns-query, https://doh.pub/dns-query', 'encrypted-dns-server')
-    out = must_replace(out, 'encrypted-dns-server = https://223.5.5.5/dns-query, https://doh.pub/dns-query',
-        'encrypted-dns-server = https://223.5.5.5/dns-query, https://doh.pub/dns-query\n'
-        '# > 可选：DoH 查询跟随出站规则（默认不启用）。启用后需同时取消 [Rule] 首行两条 DoH 规则的注释，\n'
-        '# > DoH 将走代理，DNS 泄漏检测全绿；代价是国内域名解析走代理出口、CDN 调度可能变差，节点不可用时 DNS 一并受影响。\n'
-        '# encrypted-dns-follow-outbound-mode = true', 'doh follow outbound comment')
-    out = must_replace(out, 'Rules/ChinaCIDR.list,DIRECT', 'Rules/ChinaCIDR.list,DIRECT,no-resolve', 'chinacidr no-resolve')
-    out = must_replace(out, '[Rule]\n', '[Rule]\n'
-        '# > 可选：配合 [General] 的 encrypted-dns-follow-outbound-mode 使用，取消注释后 DoH 走代理（见 General 说明）\n'
-        '# DOMAIN,doh.pub,Proxy\n'
-        '# IP-CIDR,223.5.5.5/32,Proxy,no-resolve\n', 'doh proxy rules comment')
     self_check(header + out)
     open(dst, 'w').write(header + out)
 if __name__ == '__main__':
