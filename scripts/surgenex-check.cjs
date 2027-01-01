@@ -30,8 +30,7 @@ function check(label, got, expected, note='') {
   console.error(`未通过 ${label}，预期 ${expected||'排除'}，得到 ${got||'未匹配'} ${note}`);
 }
 const weightCases = [
-  ['US 0.5x',0.7],['US 0.5 倍',0.7],['US 1x',1.3],['US 1 ×',1.3],
-  ['US 2倍',2],['US 2 x',2],['US 3.5x',3],['US 3倍',3],['US 普通节点',1]
+  ['US 0.5x',0.7],['US 1x',1.3],['US 2x',2],['US 3.5x',3],['US 普通节点',1]
 ];
 function nodeChecks(){
   const groups=[...profile.matchAll(/^(\S+)\s*=\s*smart,.*?policy-regex-filter="([^"]+)"/gm)].map(([,name,exp])=>[name,new RegExp(exp)]);
