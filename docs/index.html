@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Surge_Nex 一键部署</title>
+<title>SurgeNex 一键部署</title>
 <style>
 :root{color-scheme:light dark;--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--accent:#0a84ff;--border:#e5e5ea}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--muted:#98989d;--border:#38383a}}
@@ -14,54 +14,49 @@ h1{font-size:28px;text-align:center;margin:16px 0 8px}.sub{text-align:center;col
 .step h2{font-size:18px;margin:0 0 8px}.num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:8px}
 p{color:var(--muted);line-height:1.6;margin:8px 0}
 a.btn{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:600;margin:12px 0 4px}
-a.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
 .small{font-size:13px}
+details{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 20px;margin:12px 0}
+summary{font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
-<h1>𝑀𝑎𝑡𝑐ℎ的「Surge_Nex」一键部署</h1>
-<p class="sub">按顺序完成以下步骤。订阅地址只填在你自己的 Surge 里，不经过任何第三方服务器。</p>
-<p class="sub small">请在 Safari 中打开本页（应用内浏览器无法唤起 Surge）。适用 Surge iOS / Mac 6（订阅自动填入需 iOS 6.1.0+ / Mac 6.11.0+）。</p>
+<h1>SurgeNex</h1>
+<p class="sub">𝑀𝑎𝑡𝑐ℎ · Surge 6 一键部署</p>
+<p class="sub small">请在 Safari 中打开本页（应用内浏览器无法唤起 Surge）。订阅自动填入需 iOS 6.1.0+ / Mac 6.11.0+。订阅地址只填在你自己的 Surge 里，不经过任何第三方服务器。</p>
 
 <div class="step">
-<h2><span class="num">1</span>导入主配置并启动 Surge</h2>
-<p>导入 SurgeNex.conf 后，在 Surge 中选中该配置。</p>
-<a class="btn" href="surge:///install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FSurgeNex.conf">一键导入主配置</a>
+<h2><span class="num">1</span>导入主配置</h2>
+<p>导入后在 Surge 中选中该配置。</p>
+<a class="btn" href="surge:///install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FSurgeNex.conf">一键导入</a>
 </div>
 
 <div class="step">
-<h2><span class="num">2</span>安装订阅填入模块</h2>
-<p>装好后在模块「编辑参数」的「订阅地址」里粘贴机场订阅链接，自动写入主配置。</p>
-<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Sub.sgmodule%3Fv%3D5">一键安装订阅模块</a>
+<h2><span class="num">2</span>安装订阅模块</h2>
+<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Sub.sgmodule%3Fv%3D5">一键安装</a>
 </div>
 
 <div class="step">
 <h2><span class="num">3</span>填入订阅地址</h2>
-<p>打开 Surge「模块」→ SurgeNex 订阅填入 → 编辑参数，在 <code>订阅地址</code> 中粘贴你的机场订阅链接，保存。看到「订阅已写入」通知即成功，节点自动拉取。旧版主配置需在 [Proxy Group] 下含 # SURGENEX-SUBSCRIPTION-TARGET 标记，否则自动填入会被拒绝，请重新导入最新版主配置。</p>
-<p class="small">换机场时改这里的 订阅地址 即可，不用再编辑主配置。</p>
+<p>Surge「模块」→ SurgeNex 订阅填入 → 编辑参数，在 <code>订阅地址</code> 粘贴机场订阅链接并保存。看到「订阅已写入」通知即成功，节点自动拉取；换机场时改这里即可。节点名需含地区关键词（香港/HK、美国/US 等），Smart 组自动分组。</p>
 </div>
 
 <div class="step">
-<h2><span class="num">4</span>开启 MITM 并启动</h2>
-<p>Surge 内生成 MITM 证书并在系统设置中信任，开启 MITM 与 Surge。节点名需含地区关键词（香港/HK、美国/US 等），Smart 组自动分组。</p>
+<h2><span class="num">4</span>开启 MITM</h2>
+<p>使用 HTTPS 重写或去广告模块时：Surge 内生成 MITM 证书，在系统设置中信任并开启 MITM，然后启动 Surge。</p>
 </div>
 
-<div class="step">
-<h2><span class="num">5</span>可选：自定义分流</h2>
-<p>有自己的规则清单（直连/代理/美国）时，安装自定义分流模块，在参数 <code>规则地址</code> 填清单基础地址，保存即生效，清单更新自动拉取。</p>
+<details>
+<summary>高级功能</summary>
+<p><strong>自定义分流</strong>：有自己的规则清单（直连/代理/美国）时安装自定义分流模块，参数 <code>规则地址</code> 填清单基础地址，清单目录需含 direct.list / us.list / proxy.list。</p>
 <a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Custom.sgmodule">一键安装自定义分流模块</a>
-<p class="small">清单目录需含 direct.list / us.list / proxy.list 三个文件。</p>
-</div>
+<p><strong>Tailscale / MCP</strong>：主配置 [General] 末尾备好注释模板，取消注释填自己的 HTTP API 密钥或 Tailscale auth-key 即用，默认关闭。</p>
+<p><strong>旧版升级</strong>：主配置 [Proxy Group] 下需含 <code># SURGENEX-SUBSCRIPTION-TARGET</code> 标记，否则订阅自动填入会被拒绝；旧版请手动补标记或重新导入最新版主配置。</p>
+<p><strong>推荐模块</strong>：去广告等第三方模块见<a href="https://github.com/Nexhk/SurgeNex">项目介绍</a>，自行用 URL 安装。</p>
+</details>
 
-<div class="step">
-<h2><span class="num">6</span>可选：MCP / Tailscale</h2>
-<p>配置中已备好注释模板（[General] 末尾）：取消注释，填自己的 HTTP API 密钥或 Tailscale auth-key 即用。默认关闭，不填不影响使用。</p>
-</div>
-
-<p class="sub small">可选模块（去广告等）在<a href="https://github.com/Nexhk/SurgeNex#模块清单自行用-url-安装">项目介绍</a>里按需安装。</p>
-<p class="sub small">项目：<a href="https://github.com/Nexhk/SurgeNex">github.com/Nexhk/SurgeNex</a> · 底版 Rabbit-Spec Surge-EN，独立维护</p>
+<p class="sub small"><a href="https://github.com/Nexhk/SurgeNex">GitHub</a> · <a href="https://github.com/Nexhk/SurgeNex/actions/workflows/track-upstream.yml">规则同步记录</a> · 底版 Rabbit-Spec Surge-EN，独立维护</p>
 </main>
 </body>
 </html>
