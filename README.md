@@ -1,7 +1,7 @@
 <h1 align="center">𝑀𝑎𝑡𝑐ℎ的「Surge_Nex」配置</h1>
 
 <p align="center">
-基于 <a href="https://github.com/Rabbit-Spec/Surge">Rabbit-Spec Surge-EN</a> 底版的个人自用配置 · 每日自动跟踪上游合并
+基于 <a href="https://github.com/Rabbit-Spec/Surge">Rabbit-Spec Surge-EN</a> 底版的个人自用配置 · 独立维护，不再自动跟随上游
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@ flowchart LR
 
 ### 特色
 
-- **底版自动跟踪** — 每日检查 Rabbit-Spec Surge-EN 更新，锚点校验后自动合并个人自定义；合并失败自动开 Issue，不产出坏配置。
+- **独立维护** — 2027-01-01 起不再自动跟随 Rabbit 上游；每日自动同步 AIGC/Unbreak/GitHub 三份规则，Google Voice 手工维护。
 - **AIGC 合并规则** — Rabbit AIGC + 墨鱼 Ai 两份规则合并去重（679 → 517 条），每日自动同步，AI 流量美国出口优先。
 - **规则修正层** — Unbreak + 微信直连放最前面，防去广告误杀。
 - **订阅模块填入** — 订阅地址填在模块参数里，自动写入主配置；换机场改参数即可，不用编辑配置。
@@ -126,7 +126,7 @@ flowchart LR
 
 ### 来源与归属
 
-- 主配置底版为 Rabbit-Spec 的 Surge-EN，仓库内 `upstream/Surge-EN.conf` 为其副本，仅作自动合并的对照基线，版权归原作者。
+- 主配置底版为 Rabbit-Spec 的 Surge-EN，仓库内 `upstream/Surge-EN.conf` 为其副本，仅作历史对照基线，版权归原作者。
 - 规则集来源：Rabbit-Spec Surge 规则、墨鱼 Ai 规则（与 Rabbit AIGC 合并去重）、Sukka ruleset.skk.moe、blackmatrix7 ios_rule_script（WeChat 规则）、ddgksf2013 Unbreak 规则。各规则版权归原作者，本仓库仅引用与合并。
 - 本仓库自研部分：合并脚本、订阅填入模块、自定义分流模块、一键部署页。
 
