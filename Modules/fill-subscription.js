@@ -16,10 +16,17 @@ if (!url || !/^https?:\/\/[^\s,]+$/.test(url) || url.includes('example.com') || 
   $httpAPI('GET', '/v1/profiles/section?name=' + encodeURIComponent('Proxy Group'), null, (res) => {
     const content = (res && res.content) || '';
     if (!content) { $notification.post('SurgeNex 订阅', '读取配置失败', '请确认 SurgeNex 为当前配置'); finish('订阅填入', '读取配置失败', false); return; }
+    if (!content.includes('# SURGENEX-SUBSCRIPTION-TARGET')) {
+      $notification.post('SurgeNex 订阅', '当前配置不属于 SurgeNex', '已跳过自动填入');
+      finish('订阅填入', '非 SurgeNex 配置', false); return;
+    }
     const lines = content.split('\n');
     const idx = lines.findIndex((l) => /^\s*我的节点\s*=/.test(l) && l.includes('policy-path='));
     if (idx < 0) { $notification.post('SurgeNex 订阅', '未找到「我的节点」组', '请确认使用 SurgeNex 主配置'); finish('订阅填入', '未找到目标组', false); return; }
+    const all = lines[idx].match(/policy-path=/g) || [];
+    if (all.length !== 1) { $notification.post('SurgeNex 订阅', '目标组 policy-path 不唯一', '请手动检查「我的节点」'); finish('订阅填入', '参数不唯一', false); return; }
     const m = lines[idx].match(/policy-path=([^,\s]+)/);
+    if (!m) { $notification.post('SurgeNex 订阅', '目标组 policy-path 为空', '请手动编辑「我的节点」'); finish('订阅填入', '地址为空', false); return; }
     if (m && m[1] === url) { finish('订阅已填入', '节点自动拉取中', true); return; }
     lines[idx] = lines[idx].replace(/policy-path=[^,\s]+/, () => 'policy-path=' + url);
     $httpAPI('POST', '/v1/profiles/section', { name: 'Proxy Group', content: lines.join('\n'), revision: res.revision }, (r2) => {
