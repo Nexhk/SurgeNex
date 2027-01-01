@@ -10,11 +10,47 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Sync merged AIGC rules
-        run: python3 scripts/sync-aigc.py && python3 scripts/sync-extra.py
+      - name: Count rules before
+        run: |
+          for f in AIGC Unbreak GitHub; do echo "$f=$(grep -vc '^#' Rules/$f.list)" >> "$GITHUB_ENV"; done
+      - name: Sync AIGC rules
+        id: aigc
+        continue-on-error: true
+        run: python3 scripts/sync-aigc.py
+      - name: Sync Unbreak and GitHub rules
+        id: extra
+        continue-on-error: true
+        run: python3 scripts/sync-extra.py
+      - name: Routing regression tests (report only)
+        id: check
+        continue-on-error: true
+        run: node scripts/surgenex-check.cjs
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## SurgeNex Daily Rules Report"
+            echo ""
+            echo "| Rules | Before | After |"
+            echo "|---|---:|---:|"
+            for f in AIGC Unbreak GitHub; do
+              after=$(grep -vc '^#' Rules/$f.list)
+              before=$(eval echo "\$$f")
+              echo "| $f | $before | $after |"
+            done
+            echo ""
+            echo "- AIGC sync: ${{ steps.aigc.outcome }}"
+            echo "- Unbreak/GitHub sync: ${{ steps.extra.outcome }}"
+            echo "- Regression tests: ${{ steps.check.outcome }} (report only)"
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Commit changes
         run: |
           git config user.name "surgenex-bot"
           git config user.email "actions@github.com"
           git add Rules/AIGC.list Rules/Unbreak.list Rules/GitHub.list
-          if ! git diff --cached --quiet; then git commit -m "Sync merged AIGC rules"; git push; fi
+          if ! git diff --cached --quiet; then git commit -m "Sync rules"; git push; fi
+      - name: Fail if any sync failed
+        if: steps.aigc.outcome == 'failure' || steps.extra.outcome == 'failure'
+        run: |
+          echo "Partial sync failure: AIGC=${{ steps.aigc.outcome }} extra=${{ steps.extra.outcome }} (failed rulesets kept previous version)"
+          exit 1
