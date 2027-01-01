@@ -39,6 +39,7 @@ for r in rules:
     r = ','.join(parts)
     if r in seen: continue
     if parts[0] == 'DOMAIN' and any(parts[1] == s or parts[1].endswith('.'+s) for s in suffixes): continue
+    if parts[0] == 'DOMAIN-SUFFIX' and any(parts[1] != s and parts[1].endswith('.'+s) for s in suffixes): continue
     seen.add(r); out.append(r)
 if len(out) < 400: raise ValueError(f'合并后规则数量异常: {len(out)}')
 required = {'DOMAIN-SUFFIX,openai.com','DOMAIN-SUFFIX,chatgpt.com',
