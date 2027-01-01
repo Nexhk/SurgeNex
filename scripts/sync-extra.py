@@ -20,7 +20,7 @@ out = []
 for line in fetch('https://ddgksf2013.top/filter/Github.list').splitlines():
     m = re.match(r'\s*(HOST|HOST-SUFFIX|HOST-KEYWORD),([^,]+)', line)
     if m: out.append({'HOST':'DOMAIN','HOST-SUFFIX':'DOMAIN-SUFFIX','HOST-KEYWORD':'DOMAIN-KEYWORD'}[m.group(1)] + ',' + m.group(2).strip().lower())
-out = sorted(set(out))
+out = sorted(set(out) - {'DOMAIN-KEYWORD,github'})
 assert len(out) > 20, len(out)
 open('Rules/GitHub.list','w').write("# GitHub (ddgksf2013, converted from QX format)\n" + "\n".join(out) + "\n")
 print('github', len(out))
