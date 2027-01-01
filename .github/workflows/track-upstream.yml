@@ -1,28 +1,15 @@
-name: Track Rabbit-Spec Surge-EN
+name: Sync rules
 on:
   schedule:
     - cron: '23 2 * * *'
   workflow_dispatch:
 permissions:
   contents: write
-  issues: write
 jobs:
-  track:
+  sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Fetch upstream
-        run: curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors https://raw.githubusercontent.com/Rabbit-Spec/Surge/master/Conf/Spec/Surge-EN.conf -o /tmp/Surge-EN.conf
-      - name: Compare and merge
-        id: merge
-        run: |
-          if diff -q /tmp/Surge-EN.conf upstream/Surge-EN.conf > /dev/null; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-          diff upstream/Surge-EN.conf /tmp/Surge-EN.conf > /tmp/upstream.diff || true
-          cp /tmp/Surge-EN.conf upstream/Surge-EN.conf
-          python3 scripts/merge.py upstream/Surge-EN.conf SurgeNex.conf
       - name: Sync merged AIGC rules
         run: python3 scripts/sync-aigc.py && python3 scripts/sync-extra.py
       - name: Commit changes
@@ -31,19 +18,3 @@ jobs:
           git config user.email "actions@github.com"
           git add Rules/AIGC.list Rules/Unbreak.list Rules/GitHub.list
           if ! git diff --cached --quiet; then git commit -m "Sync merged AIGC rules"; git push; fi
-      - name: Commit merged config
-        if: steps.merge.outputs.changed == 'true'
-        run: |
-          git config user.name "surgenex-bot"
-          git config user.email "actions@github.com"
-          git add upstream/Surge-EN.conf SurgeNex.conf
-          git commit -m "Sync Rabbit-Spec Surge-EN upstream and re-merge customizations" -m "$(head -c 3000 /tmp/upstream.diff)"
-          git push
-      - name: Open issue on merge failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ -z "$(gh issue list --state open --search '上游合并失败 in:title' --json number --jq '.[0].number')" ]; then
-            gh issue create --title "上游合并失败 $(date +%F)" --body "Rabbit-Spec Surge-EN 有更新但自动合并失败（锚点对不上），需要人工处理。运行记录: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          fi
