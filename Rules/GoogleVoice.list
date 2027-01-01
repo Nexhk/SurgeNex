@@ -1,4 +1,3 @@
 # Google Voice 固定美国出口
 DOMAIN-SUFFIX,voice.google.com
-DOMAIN,telephony.goog
 DOMAIN-SUFFIX,telephony.goog
