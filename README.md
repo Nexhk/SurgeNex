@@ -1,3 +1,5 @@
+<p align="center"><img src="icons/SurgeNex.png" width="120" alt="SurgeNex"></p>
+
 <h1 align="center">SurgeNex</h1>
 
 <p align="center">𝑀𝑎𝑡𝑐ℎ 的 Surge 6 自用配置 · iOS 与 macOS</p>
