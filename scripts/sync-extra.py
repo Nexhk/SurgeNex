@@ -38,11 +38,22 @@ def validate(name, rules, minimum, required):
         return len(old)
     return 0
 
+def dedupe_covered(rules):
+    suffixes = {r.split(',',1)[1].lower() for r in rules if r.startswith('DOMAIN-SUFFIX,')}
+    out = []
+    for r in rules:
+        kind, _, val = r.partition(',')
+        val = val.split(',')[0].lower()
+        if kind == 'DOMAIN' and any(val == s or val.endswith('.'+s) for s in suffixes): continue
+        if kind == 'DOMAIN-SUFFIX' and any(val != s and val.endswith('.'+s) for s in suffixes): continue
+        out.append(r)
+    return out
+
 def sync_unbreak():
     rules = [l.strip() for l in fetch(
         'https://raw.githubusercontent.com/ddgksf2013/Filter/master/Unbreak.list').splitlines()
         if l.strip() and not l.strip().startswith('#')]
-    rules = list(dict.fromkeys(rules))  # dedupe, keep order
+    rules = dedupe_covered(list(dict.fromkeys(rules)))
     old = validate('Unbreak', rules, 20, {'DOMAIN-SUFFIX,bilivideo.com'})
     open('Rules/Unbreak.list', 'w').write(
         "# Unbreak (ddgksf2013, ad-block false-positive fixes)\n" + "\n".join(rules) + "\n")
@@ -56,7 +67,7 @@ def sync_github():
             out.append({'HOST': 'DOMAIN', 'HOST-SUFFIX': 'DOMAIN-SUFFIX',
                         'HOST-KEYWORD': 'DOMAIN-KEYWORD'}[m.group(1)]
                        + ',' + m.group(2).strip().lower())
-    out = sorted(set(out) - {'DOMAIN-KEYWORD,github'})
+    out = dedupe_covered(sorted(set(out) - {'DOMAIN-KEYWORD,github'}))
     old = validate('GitHub', out, 20, {'DOMAIN-SUFFIX,github.com'})
     open('Rules/GitHub.list', 'w').write(
         "# GitHub (ddgksf2013, converted from QX format)\n" + "\n".join(out) + "\n")
