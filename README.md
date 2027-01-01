@@ -35,6 +35,7 @@ flowchart LR
 | 3 填入订阅地址 | 模块参数「订阅地址」粘贴机场链接，自动写入主配置 |
 | 4 开启 MITM | Surge 内生成证书并在系统设置中信任 |
 
+> 旧版升级提示：订阅模块 v3 起要求主配置 `[Proxy Group]` 下含 `# SURGENEX-SUBSCRIPTION-TARGET` 标记；旧版主配置请手动补该标记或重新导入最新版，否则换订阅时自动填入会被拒绝（现有订阅不受影响）。
 > 订阅、证书、密钥只保存在本机，不经过任何第三方服务器，也不要提交到任何仓库。
 > 配置文件直链：https://raw.githubusercontent.com/Nexhk/SurgeNex/main/SurgeNex.conf
 
