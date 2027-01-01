@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SurgeNex 域名分流和节点筛选回归检查，Node.js 20+，无需依赖。
-// 在项目根目录执行 node surgenex-check.cjs，或把项目路径作为第一个参数传入。
+// 在项目根目录执行 node scripts/surgenex-check.cjs，或把项目路径作为第一个参数传入。
 // 仅读取公开模板和 Rules 目录，不读取订阅、不上传配置、不执行仓库内脚本。
 // 外部规则只从下方列出的公开上游读取。模拟普通域名的首次匹配，不模拟 IP、URL、UA、SNI、模块或 Smart 实际选点。
 const fs = require('node:fs');
