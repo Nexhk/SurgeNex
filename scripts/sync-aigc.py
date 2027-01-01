@@ -17,6 +17,13 @@ for line in fetch('https://raw.githubusercontent.com/Rabbit-Spec/Surge/master/Ru
 for line in fetch('https://ddgksf2013.top/filter/Ai.yaml').splitlines():
     m = re.match(r'\s*-\s*(DOMAIN(?:-SUFFIX|-KEYWORD)?,[^,\s]+)\s*$', line)
     if m: rules.append(m.group(1))
+# drop shared-platform suffixes (would hijack generic services into AIGC);
+# exact DOMAIN entries under them are kept
+SHARED_SUFFIXES = {'googleapis.com','googleusercontent.com','amazonaws.com',
+ 'cloudflare.com','facebook.com','fbcdn.net','meta.com','wp.com',
+ 'azureedge.net','imgix.net'}
+rules = [r for r in rules if not (r.startswith('DOMAIN-SUFFIX,')
+         and r.split(',',1)[1].lower().lstrip('.') in SHARED_SUFFIXES)]
 # normalize + dedupe; drop DOMAIN covered by a DOMAIN-SUFFIX
 suffixes = {r.split(',',1)[1].lower().lstrip('.') for r in rules if r.startswith('DOMAIN-SUFFIX,')}
 seen, out = set(), []
