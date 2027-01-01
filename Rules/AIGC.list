@@ -202,7 +202,6 @@ DOMAIN-SUFFIX,character.ai
 DOMAIN-SUFFIX,chat.com
 DOMAIN-SUFFIX,chatbotclaude.com
 DOMAIN-SUFFIX,chatgpt.com
-DOMAIN-SUFFIX,chatgpt.livekit.cloud
 DOMAIN-SUFFIX,chatgpt.site
 DOMAIN-SUFFIX,chutes.ai
 DOMAIN-SUFFIX,cici.com
@@ -223,7 +222,6 @@ DOMAIN-SUFFIX,claudepages.dev
 DOMAIN-SUFFIX,claudestudio.com
 DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,clawhub.ai
-DOMAIN-SUFFIX,client-api.arkoselabs.com
 DOMAIN-SUFFIX,clients6.google.com
 DOMAIN-SUFFIX,cline.bot
 DOMAIN-SUFFIX,clipdrop.co
@@ -283,7 +281,6 @@ DOMAIN-SUFFIX,elevenmusic.io
 DOMAIN-SUFFIX,envato-static.com
 DOMAIN-SUFFIX,envato.com
 DOMAIN-SUFFIX,envatousercontent.com
-DOMAIN-SUFFIX,events.statsigapi.net
 DOMAIN-SUFFIX,factory.ai
 DOMAIN-SUFFIX,fal.ai
 DOMAIN-SUFFIX,fal.media
@@ -303,7 +300,6 @@ DOMAIN-SUFFIX,flow.google.com
 DOMAIN-SUFFIX,flowmusic.app
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,gamma.app
-DOMAIN-SUFFIX,gateway.ai.cloudflare.com
 DOMAIN-SUFFIX,geller-pa.googleapis.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.google.com
@@ -330,13 +326,11 @@ DOMAIN-SUFFIX,hailuoai.video
 DOMAIN-SUFFIX,happyhorse.com
 DOMAIN-SUFFIX,happywan.com
 DOMAIN-SUFFIX,hedra.com
-DOMAIN-SUFFIX,hermes-agent.nousresearch.com
 DOMAIN-SUFFIX,heygen.ai
 DOMAIN-SUFFIX,heygen.com
 DOMAIN-SUFFIX,hf.co
 DOMAIN-SUFFIX,hf.space
 DOMAIN-SUFFIX,higgsfield.ai
-DOMAIN-SUFFIX,host.livekit.cloud
 DOMAIN-SUFFIX,huggingface.co
 DOMAIN-SUFFIX,identrust.com
 DOMAIN-SUFFIX,ideogram.ai
@@ -528,7 +522,6 @@ DOMAIN-SUFFIX,tts.speech.azure.us
 DOMAIN-SUFFIX,tts.speech.microsoft.com
 DOMAIN-SUFFIX,tunee.ai
 DOMAIN-SUFFIX,tunee.net
-DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-SUFFIX,typecast.ai
 DOMAIN-SUFFIX,typesafe.ai
 DOMAIN-SUFFIX,udio.com
