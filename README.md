@@ -7,7 +7,7 @@
 <p align="center">
 <img src="https://img.shields.io/badge/Surge-6-blue.svg?style=flat-square" alt="Surge 6">
 <img src="https://img.shields.io/badge/Platform-iOS%20%7C%20macOS-lightgrey.svg?style=flat-square" alt="Platform">
-<img src="https://img.shields.io/badge/上游跟踪-每日自动-green.svg?style=flat-square" alt="Auto Sync">
+<img src="https://img.shields.io/badge/独立维护-规则每日同步-green.svg?style=flat-square" alt="Auto Sync">
 <img src="https://img.shields.io/badge/规则-外部资源自动更新-orange.svg?style=flat-square" alt="Rules">
 </p>
 
@@ -19,7 +19,7 @@
 
 ### 快速开始
 
-打开 **[一键部署页](https://nexhk.github.io/SurgeNex/)**，按顺序三步完成：
+打开 **[一键部署页](https://nexhk.github.io/SurgeNex/)**，按顺序四步完成：
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ flowchart LR
 ### 特色
 
 - **独立维护** — 2027-01-01 起不再自动跟随 Rabbit 上游；每日自动同步 AIGC/Unbreak/GitHub 三份规则，Google Voice 手工维护。
-- **AIGC 合并规则** — Rabbit AIGC + 墨鱼 Ai 两份规则合并去重（679 → 517 条），每日自动同步，AI 流量美国出口优先。
+- **AIGC 合并规则** — Rabbit AIGC + 墨鱼 Ai 两份规则合并去重（过滤共享平台后缀，精确域名保留），每日自动同步，AI 流量美国出口优先。
 - **规则修正层** — Unbreak + 微信直连放最前面，防去广告误杀。
 - **订阅模块填入** — 订阅地址填在模块参数里，自动写入主配置；换机场改参数即可，不用编辑配置。
 - **可选模板** — MCP / HTTP API、Tailscale 组网以注释模板放在对应段落，取消注释填自己的密钥即用，默认关闭。
@@ -58,7 +58,8 @@ flowchart LR
 | AIGC | AI 服务，美国优先 |
 | Google | 谷歌服务 |
 | Telegram | 电报 |
-| Netflix / Disney+ / YouTube / Spotify / TikTok | 流媒体，香港优先 |
+| Netflix / Disney+ / YouTube | 流媒体，香港优先 |
+| Spotify / TikTok | 流媒体，Proxy 优先 |
 | Bilibili | 哔哩哔哩，直连优先 |
 | Media | 国外媒体 |
 | Microsoft / PayPal / Games | 微软 / 贝宝 / 游戏平台，直连优先 |
@@ -75,6 +76,7 @@ flowchart LR
 | `Rules/AIGC.list` | AI 规则合并去重 | 每日自动同步 |
 | `Rules/Unbreak.list` | 规则修正 | 每日自动同步 |
 | `Rules/GitHub.list` | GitHub 分流 | 每日自动同步 |
+| `Rules/GoogleVoice.list` | Google Voice 固定美国 | 手工维护 |
 
 #### 自定义分流写法规范
 
