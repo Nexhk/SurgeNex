@@ -23,7 +23,7 @@ code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:13px;word-
 <main>
 <h1>𝑀𝑎𝑡𝑐ℎ的「Surge_Nex」一键部署</h1>
 <p class="sub">按顺序完成以下步骤。订阅地址只填在你自己的 Surge 里，不经过任何第三方服务器。</p>
-<p class="sub small">请在 Safari 中打开本页（应用内浏览器无法唤起 Surge）。适用 Surge iOS / Mac 6。</p>
+<p class="sub small">请在 Safari 中打开本页（应用内浏览器无法唤起 Surge）。适用 Surge iOS / Mac 6（订阅自动填入需 iOS 6.1.0+ / Mac 6.11.0+）。</p>
 
 <div class="step">
 <h2><span class="num">1</span>导入主配置并启动 Surge</h2>
@@ -33,7 +33,7 @@ code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:13px;word-
 
 <div class="step">
 <h2><span class="num">2</span>安装订阅填入模块</h2>
-<p>装好后在模块「编辑参数」的 url 里粘贴机场订阅链接，自动写入主配置。</p>
+<p>装好后在模块「编辑参数」的「订阅地址」里粘贴机场订阅链接，自动写入主配置。</p>
 <a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Sub.sgmodule%3Fv%3D5">一键安装订阅模块</a>
 </div>
 
@@ -50,7 +50,7 @@ code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:13px;word-
 
 <div class="step">
 <h2><span class="num">5</span>可选：自定义分流</h2>
-<p>有自己的规则清单（直连/代理/拦截）时，安装自定义分流模块，在参数 <code>规则地址</code> 填清单基础地址，保存即生效，清单更新自动拉取。</p>
+<p>有自己的规则清单（直连/代理/美国）时，安装自定义分流模块，在参数 <code>规则地址</code> 填清单基础地址，保存即生效，清单更新自动拉取。</p>
 <a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Custom.sgmodule">一键安装自定义分流模块</a>
 <p class="small">清单目录需含 direct.list / us.list / proxy.list 三个文件。</p>
 </div>
