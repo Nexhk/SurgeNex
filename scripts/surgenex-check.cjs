@@ -5,10 +5,7 @@
 // 外部规则只从下方列出的公开上游读取。模拟普通域名的首次匹配，不模拟 IP、URL、UA、SNI、模块或 Smart 实际选点。
 const fs = require('node:fs');
 const path = require('node:path');
-const args = process.argv.slice(2).filter(a=>!a.startsWith('--'));
-const explainHost = (process.argv.find(a=>a.startsWith('--explain='))||'').split('=')[1];
-const nodesFile = (process.argv.find(a=>a.startsWith('--nodes='))||'').split('=')[1];
-const root = path.resolve(args[0] || '.');
+const root = path.resolve(process.argv[2] || '.');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const lines = text => text.split(/\r?\n/).map(x => x.trim()).filter(x => x && !/^(?:#|;|\/\/)/.test(x));
 const profile = read('SurgeNex.conf');
@@ -97,19 +94,6 @@ async function routes(){
   const work=rules.filter(r=>r.url);console.log(`读取 ${work.length} 个规则集，项目自己的规则使用本地待检版本。`);
   async function worker(){while(work.length){const r=work.shift();const list=lines(await source(r.url,r.n));if(!list.length)throw Error(`第 ${r.n} 行规则集为空`);r.test=matcher(list,r.plain);}}
   await Promise.all(Array.from({length:4},worker));
-  if(explainHost){const host=explainHost.toLowerCase();const r=rules.find(x=>x.test(host));
-    console.log(`${host} -> ${r?.target||'未匹配'}（主配置第 ${r?.n} 行${r?.url?'，规则集 '+r.url:''}）`);
-    console.log('静态判断：不含模块规则、IP/URL/UA 规则与 Smart 实际选点。');return;}
   for(const [expected,hosts] of Object.entries(cases))for(const host of hosts){const r=rules.find(x=>x.test(host));check(host,r?.target,expected,`主配置第 ${r?.n} 行`);}
 }
-function nodeReport(){
-  const groups=[...profile.matchAll(/^(\S+)\s*=\s*smart,.*?policy-regex-filter="([^"]+)"/gm)].map(([,name,exp])=>[name,new RegExp(exp)]);
-  const names=lines(fs.readFileSync(nodesFile,'utf8')).map(l=>l.split('=')[0].trim());
-  const counts={};const unmatched=[];
-  for(const name of names){const hit=groups.filter(([,re])=>re.test(name)).map(([k])=>k);
-    if(!hit.length)unmatched.push(name);for(const k of hit)counts[k]=(counts[k]||0)+1;}
-  console.log(`节点共 ${names.length} 个`);
-  for(const [k] of groups)console.log(`${k}: ${counts[k]||0}${counts[k]?'':'（空组！）'}`);
-  if(unmatched.length)console.log(`未识别 ${unmatched.length} 个：${unmatched.slice(0,20).join('、')}`);
-}
-(async()=>{if(nodesFile){nodeReport();return;}nodeChecks();await routes();console.log(`共 ${passed+failed} 项，通过 ${passed}，未通过 ${failed}。`);if(failed)process.exitCode=1;})().catch(e=>{console.error('检查未完成，'+e.message);process.exitCode=2;});
+(async()=>{nodeChecks();await routes();console.log(`共 ${passed+failed} 项，通过 ${passed}，未通过 ${failed}。`);if(failed)process.exitCode=1;})().catch(e=>{console.error('检查未完成，'+e.message);process.exitCode=2;});
