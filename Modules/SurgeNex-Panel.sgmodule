@@ -1,0 +1,10 @@
+#!name=SurgeNex 状态面板
+#!category=SurgeNex
+#!desc=配置版本/规则同步时间/六地区选点与倍率权重一屏汇总
+#!icon=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/icons/SurgeNex.png
+
+[Panel]
+SurgeNex = script-name=SurgeNexPanel, update-interval=3600
+
+[Script]
+SurgeNexPanel = type=generic, timeout=10, script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/panel.js
