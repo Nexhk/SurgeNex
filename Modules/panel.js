@@ -22,7 +22,7 @@ function finish(){
 $httpClient.get('https://raw.githubusercontent.com/Nexhk/SurgeNex/main/SurgeNex.conf', (e,r,data)=>{
   let ver = '未知';
   if(!e && data){ const m = data.match(/配置 v([\d.]+)/); if(m) ver = m[1]; }
-  lines[0] = 'v'+LOCAL_VERSION + (ver===LOCAL_VERSION ? ' · 已是最新' : ' · 云端 v'+ver+' 有更新');
+  lines[0] = '当前 v'+LOCAL_VERSION+' · 最新 v'+ver + (ver===LOCAL_VERSION ? ' · 已是最新' : ' · 有更新');
   finish();
 });
 $httpClient.get({url:'https://api.github.com/repos/Nexhk/SurgeNex/commits?path=Rules/AIGC.list&per_page=1', headers:{'User-Agent':'SurgeNex-Panel'}}, (e,r,data)=>{
@@ -33,7 +33,7 @@ $httpClient.get({url:'https://api.github.com/repos/Nexhk/SurgeNex/commits?path=R
 });
 $httpAPI('GET','/v1/policy_groups',null,(result)=>{
   try{
-    const groups = result.groups || result;
+    const groups = result.groups || result; lines[8]='DBG '+JSON.stringify(result).slice(0,300);
     GROUPS.forEach((g,i)=>{
       const info = groups[g] || {};
       const sel = info.selected || info.decision || '—';
