@@ -1,78 +1,376 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SurgeNex 一键部署</title>
-<style>
-:root{color-scheme:light dark;--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--accent:#0a84ff;--border:#e5e5ea}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--muted:#98989d;--border:#38383a}}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC",sans-serif;background:var(--bg);color:var(--text)}
-main{max-width:640px;margin:0 auto;padding:32px 16px 64px}
-h1{font-size:28px;text-align:center;margin:16px 0 8px}.sub{text-align:center;color:var(--muted);margin:0 0 24px}
-.step{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin:16px 0}
-.step h2{font-size:18px;margin:0 0 8px}.num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:8px}
-p{color:var(--muted);line-height:1.6;margin:8px 0}
-a.btn{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:600;margin:12px 0 4px}
-code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
-.small{font-size:13px}
-details{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 20px;margin:12px 0}
-summary{font-weight:600;cursor:pointer}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在 iOS 或 macOS 上部署 SurgeNex。六地区 Smart 自动选路，支持省流、均衡与冲刺三档倍率策略。">
+  <title>SurgeNex · 一键部署</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f3f6fa;
+      --surface: #fff;
+      --text: #132339;
+      --muted: #506077;
+      --line: #d9e2ed;
+      --tint: #eaf2fe;
+      --link: #154a9f;
+      --button: #174fab;
+      --button-hover: #103e8b;
+      --focus: #2165d0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #0d1522;
+        --surface: #151f30;
+        --text: #f1f5fa;
+        --muted: #b1bfd2;
+        --line: #304057;
+        --tint: #1e304e;
+        --link: #a1c7ff;
+        --button: #275cb3;
+        --button-hover: #3266bc;
+        --focus: #9fc5ff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 20px; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font: 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .wrap { width: min(100% - 40px, 1120px); margin-inline: auto; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h2 { font-size: clamp(1.35rem, 4vw, 1.8rem); line-height: 1.25; }
+    h3 { font-size: 1.08rem; line-height: 1.4; }
+    p + p { margin-top: 10px; }
+    a { color: var(--link); text-underline-offset: 0.2em; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+    .hero {
+      --focus: #89dfff;
+      color: #f6faff;
+      background: radial-gradient(ellipse at 86% 40%, #17385f 0%, transparent 63%), #0c192d;
+    }
+
+    .hero a { color: inherit; }
+    .topbar, .hero-actions, .footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+    }
+
+    .topbar { justify-content: space-between; padding-block: 19px; border-bottom: 1px solid #ffffff25; }
+    .brand { font-size: 1.25rem; font-weight: 760; letter-spacing: -0.035em; }
+    .topbar a { padding-block: 5px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.97fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 54px);
+      padding-block: clamp(38px, 6vw, 76px);
+    }
+
+    .hero h1 {
+      max-width: 11em;
+      font-size: clamp(2rem, 5.2vw, 4rem);
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .hero-copy { max-width: 34em; margin-top: 16px; color: #c0d4ea; }
+    .hero-actions { margin-top: 23px; }
+    .hero .button { background: #9de5ff; color: #0b233b; }
+    .hero .button:hover { background: #c9f1ff; }
+
+    .diagram {
+      padding: 14px 14px 12px;
+      border: 1px solid #416184;
+      border-radius: 19px;
+      background: #0c1c32;
+    }
+
+    .diagram svg { display: block; width: 100%; height: auto; }
+    .diagram figcaption { margin: 3px 8px 1px; color: #b3c9e1; font-size: .85rem; text-align: center; }
+
+    main { padding-block: 44px 54px; }
+    main section + section { margin-top: 41px; }
+    .section-intro { max-width: 70ch; margin-top: 9px; color: var(--muted); }
+    .steps, .enhancements, .modes { display: grid; gap: 14px; }
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 0;
+      margin: 19px 0 0;
+      list-style: none;
+    }
+
+    .enhancements { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-top: 18px; }
+    .card, .advanced {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+
+    .card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .card p, .advanced p { color: var(--muted); }
+    .card h3 { text-wrap: balance; }
+    .step-title { display: flex; align-items: center; gap: 9px; }
+    .step-number {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      color: var(--link);
+      background: var(--tint);
+      font-size: .88rem;
+    }
+
+    .card-actions { width: 100%; margin-top: auto; padding-top: 4px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 16px;
+      background: var(--button);
+      color: #fff;
+      border-radius: 9px;
+      font-weight: 680;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .button:hover { background: var(--button-hover); }
+    .install-help { margin-top: 9px; font-size: .86rem; }
+    summary { cursor: pointer; }
+    .install-help summary { color: var(--link); padding-block: 5px; }
+    .install-help p { margin: 4px 0 7px; }
+    .install-help .url { display: block; overflow-wrap: anywhere; padding: 8px; }
+    code { overflow-wrap: anywhere; background: var(--tint); border-radius: 4px; padding: .08em .3em; }
+    .note {
+      margin-top: 13px;
+      padding: 11px 15px;
+      border-radius: 9px;
+      background: var(--tint);
+      color: var(--text);
+      font-size: .92rem;
+    }
+
+    .modes { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 2px 0; }
+    .modes div { padding: 8px; border-radius: 8px; background: var(--tint); }
+    .modes dt { font-weight: 690; }
+    .modes dd { margin: 2px 0 0; color: var(--muted); font-size: .85rem; }
+    .small { font-size: .875rem; }
+    .advanced { margin-top: 13px; }
+    .advanced > summary { font-weight: 700; }
+    .advanced[open] > summary { margin-bottom: 10px; }
+    .advanced .button { margin: 10px 0 0; }
+    .advanced .install-help + p { margin-top: 12px; }
+    .footer {
+      border-top: 1px solid var(--line);
+      padding-block: 17px 24px;
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    @media (max-width: 740px) {
+      .hero-grid, .steps, .enhancements { grid-template-columns: minmax(0, 1fr); }
+      .hero h1 { max-width: none; text-wrap: initial; }
+      .diagram { width: min(100%, 470px); }
+      main { padding-block: 32px 38px; }
+      main section + section { margin-top: 32px; }
+    }
+
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 28px); }
+      .card, .advanced { padding: 15px; }
+      .diagram { padding: 7px; }
+    }
+  </style>
 </head>
 <body>
-<main>
-<h1>SurgeNex</h1>
-<p class="sub">让节点倍率参与自动选路<br>六地区 Smart · 省流 / 均衡 / 冲刺</p>
-<p class="sub small">请在 Safari 中打开本页（应用内浏览器无法唤起 Surge）。适配 Surge 6 及以上；订阅自动填入需 iOS 6.1.0+ / Mac 6.11.0+。订阅地址只填在你自己的 Surge 里，不经过任何第三方服务器。</p>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <span class="brand">SurgeNex</span>
+        <a href="https://github.com/Nexhk/SurgeNex">GitHub</a>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>让节点倍率参与自动选路</h1>
+          <p class="hero-copy">适用于 iOS 和 macOS 的 Surge 配置。六地区 Smart 自动选点，AI 与流媒体独立分流。</p>
+          <nav class="hero-actions" aria-label="页面导航">
+            <a class="button" href="#setup">开始部署</a>
+            <a href="#multiplier">了解倍率智选</a>
+          </nav>
+        </div>
 
-<div class="step">
-<h2><span class="num">1</span>导入主配置</h2>
-<p>导入后在 Surge 中选中该配置。</p>
-<a class="btn" href="surge:///install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FSurgeNex.conf">一键导入</a>
-</div>
+        <figure class="diagram">
+          <svg viewBox="0 0 452 212" role="img" aria-labelledby="diagram-title diagram-description" xmlns="http://www.w3.org/2000/svg">
+            <title id="diagram-title">倍率感知选路示意图</title>
+            <desc id="diagram-description">以 0.3、1 和 2 倍节点为例，符合筛选条件的节点交给地区 Smart 组选点。配置默认过滤 4 倍及以上节点。</desc>
+            <defs>
+              <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="#6786ab" opacity=".29"/>
+              </pattern>
+              <linearGradient id="route" x1="110" x2="284" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6fe3ec"/>
+                <stop offset="1" stop-color="#78a6ff"/>
+              </linearGradient>
+            </defs>
+            <rect width="452" height="212" rx="11" fill="url(#grid)"/>
+            <g fill="#bed0e7" font-size="15" font-weight="650">
+              <text x="20" y="24">节点倍率</text>
+              <text x="284" y="24">地区策略组</text>
+            </g>
+            <g fill="none" stroke="url(#route)" stroke-width="2.4" stroke-linecap="round">
+              <path d="M110 62 H153 C202 62 202 108 252 108 H284"/>
+              <path d="M110 108 H284"/>
+              <path d="M110 154 H153 C202 154 202 108 252 108"/>
+            </g>
+            <path d="M110 192 H163" stroke="#91a8c5" stroke-width="1.8" stroke-dasharray="4 5"/>
+            <g fill="#102948" stroke="#446584">
+              <rect x="20" y="44" width="90" height="36" rx="8"/>
+              <rect x="20" y="90" width="90" height="36" rx="8"/>
+              <rect x="20" y="136" width="90" height="36" rx="8"/>
+              <rect x="284" y="71" width="148" height="74" rx="11"/>
+            </g>
+            <g fill="#ecf6ff" font-size="17" font-weight="700" text-anchor="middle">
+              <text x="65" y="68">0.3×</text>
+              <text x="65" y="114">1×</text>
+              <text x="65" y="160">2×</text>
+              <text x="358" y="104" font-size="23">Smart</text>
+            </g>
+            <circle cx="252" cy="108" r="4.5" fill="#9de5ff" stroke="#0c1c32" stroke-width="2"/>
+            <text x="358" y="128" fill="#b8cff0" font-size="14" text-anchor="middle">六地区自动选点</text>
+            <g fill="#b3c9e1" font-size="15">
+              <text x="20" y="198">≥ 4×</text>
+              <text x="174" y="198">默认过滤</text>
+            </g>
+          </svg>
+          <figcaption>倍率档调整节点偏好，实际选点由 Smart 决定。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
 
-<div class="step">
-<h2><span class="num">2</span>安装订阅模块</h2>
-<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Sub.sgmodule%3Fv%3D5">一键安装</a>
-</div>
+  <main class="wrap">
+    <section id="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">开始部署</h2>
+      <p class="section-intro">请在 Safari 打开本页，并准备 Surge 格式的节点订阅。主配置适配 Surge 6 及以上。首次使用 Surge iOS 时，请先在 App 内完成激活。</p>
 
-<div class="step">
-<h2><span class="num">3</span>填入订阅地址</h2>
-<p>Surge「模块」→ SurgeNex 订阅填入 → 编辑参数，在 <code>订阅地址</code> 粘贴机场订阅链接并保存。看到「订阅已写入」通知即成功，节点自动拉取；换机场时改这里即可。节点名需含地区关键词（香港/HK、美国/US 等），Smart 组自动分组。</p>
-</div>
+      <ol class="steps" role="list">
+        <li class="card">
+          <h3 class="step-title"><span class="step-number" aria-hidden="true">1</span> 导入主配置</h3>
+          <p>导入后在 Surge 中选中 SurgeNex。</p>
+          <div class="card-actions">
+            <a class="button" href="surge:///install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FSurgeNex.conf">导入 SurgeNex 配置</a>
+            <details class="install-help">
+              <summary>手动导入配置</summary>
+              <p>复制下面的 URL，在 Surge 中从 URL 下载配置。</p>
+              <code class="url">https://raw.githubusercontent.com/Nexhk/SurgeNex/main/SurgeNex.conf</code>
+            </details>
+          </div>
+        </li>
 
-<div class="step">
-<h2><span class="num">4</span>开启 MITM</h2>
-<p>使用 HTTPS 重写或去广告模块时：Surge 内生成 MITM 证书，在系统设置中信任并开启 MITM，然后启动 Surge。</p>
-</div>
+        <li class="card">
+          <h3 class="step-title"><span class="step-number" aria-hidden="true">2</span> 安装订阅模块</h3>
+          <p>自动填入需要 Surge iOS 6.1.0+ 或 Mac 6.11.0+。也可以手动编辑「我的节点」组的 <code>policy-path</code>。</p>
+          <div class="card-actions">
+            <a class="button" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Sub.sgmodule%3Fv%3D5">安装订阅填入模块</a>
+            <details class="install-help">
+              <summary>复制订阅模块 URL</summary>
+              <p>在 Surge 的「模块」中选择「从 URL 安装模块」。</p>
+              <code class="url">https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/SurgeNex-Sub.sgmodule?v=5</code>
+            </details>
+          </div>
+        </li>
 
-<div class="step">
-<h2>推荐增强 · 倍率智选</h2>
-<p>倍率档会调整 Smart 对不同倍率节点的偏好，实际选点仍由 Surge Smart 结合节点表现决定。省流强力偏向低倍率、均衡日常默认、冲刺让延迟主导；4 倍及以上节点三档都过滤。状态面板一屏看版本、规则同步与六地区选点。</p>
-<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Panel.sgmodule">安装状态面板 + 倍率智选模块</a>
-<p class="small">按钮没反应？复制模块 URL，在 Surge 中选「从 URL 安装」：<code>https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/SurgeNex-Panel.sgmodule</code></p>
-<p class="small"><a href="https://github.com/Nexhk/SurgeNex/blob/main/Modules/SurgeNex-Panel.md">查看三档权重与原理</a></p>
-</div>
+        <li class="card">
+          <h3 class="step-title"><span class="step-number" aria-hidden="true">3</span> 填写订阅并检查节点</h3>
+          <p>在 Surge「模块 → SurgeNex 订阅填入 → 编辑参数」中填写「订阅地址」并保存。启动 Surge 后，查看「我的节点」是否已加载。</p>
+          <p class="small">地区组为空时，先确认订阅已拉取，再查看节点名是否包含「香港」「HK」等地区标识。换订阅时修改同一参数即可。</p>
+        </li>
+      </ol>
 
-<div class="step">
-<h2>推荐增强 · Surge Probe</h2>
-<p>节点黑洞检测 + 一键临时避让 + 本地网页面板，无 MITM、无密钥、不监听端口。</p>
-<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeProbe%2Fmain%2FSurgeProbe.sgmodule">安装 Surge Probe 模块</a>
-<p class="small">按钮没反应？复制模块 URL，在 Surge 中选「从 URL 安装」：<code>https://raw.githubusercontent.com/Nexhk/SurgeProbe/main/SurgeProbe.sgmodule</code></p>
-<p class="small"><a href="https://github.com/Nexhk/SurgeProbe">查看 SurgeProbe 仓库</a></p>
-</div>
+      <p class="note">订阅地址只填在 Surge 中，由 Surge 向订阅服务商拉取节点。</p>
+    </section>
 
-<details>
-<summary>进阶配置</summary>
-<p><strong>自定义分流</strong>：有自己的规则清单（直连/代理/美国）时安装自定义分流模块，参数 <code>规则地址</code> 填清单基础地址，清单目录需含 direct.list / us.list / proxy.list。</p>
-<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Custom.sgmodule">一键安装自定义分流模块</a>
-<p><strong>Tailscale / MCP</strong>：主配置 [General] 末尾备好注释模板，取消注释填自己的 HTTP API 密钥或 Tailscale auth-key 即用，默认关闭。</p>
-<p><strong>旧版升级</strong>：主配置 [Proxy Group] 下需含 <code># SURGENEX-SUBSCRIPTION-TARGET</code> 标记，否则订阅自动填入会被拒绝；旧版请手动补标记或重新导入最新版主配置。</p>
-<p><strong>推荐模块</strong>：去广告等第三方模块见<a href="https://github.com/Nexhk/SurgeNex">项目介绍</a>，自行用 URL 安装。</p>
-</details>
+    <section id="multiplier" aria-labelledby="enhancements-title">
+      <h2 id="enhancements-title">可选增强</h2>
+      <div class="enhancements">
+        <article class="card">
+          <h3>状态面板 + 倍率智选</h3>
+          <p>查看配置版本、规则同步、资源状态和六地区选点。在策略组页点倍率卡片右上角的刷新按钮，即可切换档位。</p>
+          <dl class="modes">
+            <div><dt>省流</dt><dd>优先低倍率</dd></div>
+            <div><dt>均衡</dt><dd>日常默认</dd></div>
+            <div><dt>冲刺</dt><dd>权重拉平</dd></div>
+          </dl>
+          <p class="small">识别及切换倍率档需 Surge iOS 6.1.0+ 或 Mac 6.11.0+。主配置默认过滤 4 倍及以上节点，三档都沿用该筛选。</p>
+          <div class="card-actions">
+            <a class="button" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Panel.sgmodule">安装状态面板 + 倍率智选</a>
+            <details class="install-help">
+              <summary>复制倍率智选模块 URL</summary>
+              <p>在 Surge 的「模块」中选择「从 URL 安装模块」。</p>
+              <code class="url">https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/SurgeNex-Panel.sgmodule</code>
+            </details>
+          </div>
+          <a class="small" href="https://github.com/Nexhk/SurgeNex/blob/main/Modules/SurgeNex-Panel.md">查看三档权重与切换说明</a>
+        </article>
 
-<p class="sub small"><a href="https://github.com/Nexhk/SurgeNex">GitHub</a> · <a href="https://github.com/Nexhk/SurgeNex/actions/workflows/track-upstream.yml">规则同步记录</a> · 底版 Rabbit-Spec Surge-EN，独立维护</p>
-</main>
+        <article class="card">
+          <h3>Surge Probe</h3>
+          <p>检测节点黑洞，在本地网页面板查看结果，并临时避让异常节点。</p>
+          <div class="card-actions">
+            <a class="button" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeProbe%2Fmain%2FSurgeProbe.sgmodule">安装 Surge Probe 模块</a>
+            <details class="install-help">
+              <summary>复制 Surge Probe 模块 URL</summary>
+              <p>在 Surge 的「模块」中选择「从 URL 安装模块」。</p>
+              <code class="url">https://raw.githubusercontent.com/Nexhk/SurgeProbe/main/SurgeProbe.sgmodule</code>
+            </details>
+          </div>
+          <a class="small" href="https://github.com/Nexhk/SurgeProbe">查看 SurgeProbe 仓库</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="advanced-title">
+      <h2 id="advanced-title">进阶配置</h2>
+      <details class="advanced">
+        <summary>MITM · HTTPS 重写或需要解密的去广告模块</summary>
+        <p>功能需要解密 HTTPS 时，在 Surge 内生成 MITM 证书，在系统设置中信任证书，再到 Surge 开启 MITM。</p>
+      </details>
+      <details class="advanced">
+        <summary>自定义分流、网络选项与旧版升级</summary>
+        <p><strong>自定义分流</strong>。安装模块后，把规则清单的基础 URL 填入「规则地址」，目录须包含 <code>direct.list</code>、<code>us.list</code> 和 <code>proxy.list</code>。</p>
+        <a class="button" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Custom.sgmodule">安装自定义分流模块</a>
+        <details class="install-help">
+          <summary>复制自定义分流模块 URL</summary>
+          <p>在 Surge 的「模块」中选择「从 URL 安装模块」。</p>
+          <code class="url">https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/SurgeNex-Custom.sgmodule</code>
+        </details>
+        <p><strong>Tailscale / MCP</strong>。默认关闭，配置模板位于主配置 <code>[General]</code> 末尾。</p>
+        <p><strong>旧版升级</strong>。订阅自动填入需要 <code>[Proxy Group]</code> 下的 <code># SURGENEX-SUBSCRIPTION-TARGET</code> 标记。旧配置缺少标记时，可手动补上或重新导入主配置。</p>
+        <p>第三方模块及更多用法见<a href="https://github.com/Nexhk/SurgeNex#readme">项目说明</a>。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <a href="https://github.com/Nexhk/SurgeNex/actions/workflows/track-upstream.yml">规则同步记录</a>
+    <span>基于 Rabbit-Spec Surge-EN，独立维护</span>
+  </footer>
 </body>
 </html>
