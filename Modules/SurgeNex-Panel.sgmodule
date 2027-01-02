@@ -5,9 +5,12 @@
 
 [Panel]
 SurgeNex = script-name=SurgeNexPanel,update-interval=3600
+倍率省流 = title="倍率 · 省流",content="点刷新切换到省流档",style=info,script-name=SurgeNex倍率省流
+倍率均衡 = title="倍率 · 均衡",content="点刷新切换到均衡档",style=info,script-name=SurgeNex倍率均衡
+倍率冲刺 = title="倍率 · 冲刺",content="点刷新切换到冲刺档",style=info,script-name=SurgeNex倍率冲刺
 
 [Script]
 SurgeNexPanel = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/panel.js?v=7
-SurgeNex倍率省流 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/multiplier-mode.js?v=1,argument=省流
-SurgeNex倍率均衡 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/multiplier-mode.js?v=1,argument=均衡
-SurgeNex倍率冲刺 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/multiplier-mode.js?v=1,argument=冲刺
+SurgeNex倍率省流 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/multiplier-mode.js?v=2,argument=省流
+SurgeNex倍率均衡 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/multiplier-mode.js?v=2,argument=均衡
+SurgeNex倍率冲刺 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/multiplier-mode.js?v=2,argument=冲刺
