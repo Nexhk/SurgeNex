@@ -2,7 +2,7 @@
 
 <h1 align="center">SurgeNex</h1>
 
-<p align="center">𝑀𝑎𝑡𝑐ℎ 的 Surge 6 自用配置 · iOS 与 macOS</p>
+<p align="center">𝑀𝑎𝑡𝑐ℎ 的 Surge 自用配置 · iOS 与 macOS · 适配 Surge 6 及以上</p>
 <p align="center">六地区 Smart 选路 · AI 与流媒体独立分流 · 订阅在 Surge 内填写</p>
 <p align="center">
   <a href="https://nexhk.github.io/SurgeNex/"><strong>一键部署</strong></a> ·
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Surge-6-007AFF?style=flat-square" alt="Surge 6">
+  <img src="https://img.shields.io/badge/Surge-6%2B-007AFF?style=flat-square" alt="Surge 6+">
   <img src="https://img.shields.io/badge/iOS%20%7C%20macOS-000000?style=flat-square&logo=apple&logoColor=white" alt="iOS | macOS">
   <a href="https://github.com/Nexhk/SurgeNex/actions/workflows/track-upstream.yml"><img src="https://img.shields.io/github/actions/workflow/status/Nexhk/SurgeNex/track-upstream.yml?style=flat-square&label=Rules" alt="Rules sync"></a>
   <img src="https://img.shields.io/github/last-commit/Nexhk/SurgeNex?style=flat-square" alt="Last commit">
