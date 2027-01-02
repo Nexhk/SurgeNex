@@ -14,7 +14,7 @@ function ago(iso){
   if(h<24) return h+' 小时前';
   return Math.floor(h/24)+' 天前';
 }
-let lines = [], pending = 3;
+let lines = [], pending = 2 + GROUPS.length;
 function finish(){
   if(--pending) return;
   $done({title:'SurgeNex', content:lines.join('\n'), icon:'waveform.path.ecg', 'icon-color':'#0A84FF'});
@@ -25,20 +25,16 @@ $httpClient.get('https://raw.githubusercontent.com/Nexhk/SurgeNex/main/SurgeNex.
   lines[0] = '当前 v'+LOCAL_VERSION+' · 最新 v'+ver + (ver===LOCAL_VERSION ? ' · 已是最新' : ' · 有更新');
   finish();
 });
-$httpClient.get({url:'https://api.github.com/repos/Nexhk/SurgeNex/commits?path=Rules/AIGC.list&per_page=1', headers:{'User-Agent':'SurgeNex-Panel'}}, (e,r,data)=>{
+$httpClient.get('https://github.com/Nexhk/SurgeNex/commits/main/Rules/AIGC.list.atom', (e,r,data)=>{
   let t = '未知';
-  try{ t = ago(JSON.parse(data)[0].commit.author.date); }catch(_){}
+  if(!e && data){ const m = data.match(/<updated>([^<]+)<\/updated>/g); if(m && m[1]) t = ago(m[1].replace(/<\/?updated>/g,'')); }
   lines[1] = '规则同步：'+t;
   finish();
 });
-$httpAPI('GET','/v1/policy_groups',null,(result)=>{
-  try{
-    const groups = result.groups || result; lines[8]='DBG '+JSON.stringify(result).slice(0,300);
-    GROUPS.forEach((g,i)=>{
-      const info = groups[g] || {};
-      const sel = info.selected || info.decision || '—';
-      lines[2+i] = g.replace('节点','')+' '+sel+'（'+weight(sel)+'）';
-    });
-  }catch(_){ lines[2]='选点读取失败'; }
-  finish();
+GROUPS.forEach((g,i)=>{
+  $httpAPI('GET','/v1/policy_groups/select?group_name='+encodeURIComponent(g),null,(result)=>{
+    const sel = (result && (result.policy || result.selected || result.decision)) || '—';
+    lines[2+i] = g.replace('节点','')+' '+sel+'（'+weight(sel)+'）';
+    finish();
+  });
 });
