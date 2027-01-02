@@ -1,6 +1,6 @@
 # SurgeNex 状态面板 + 倍率智选
 
-Surge 6 信息面板模块，一屏看清 SurgeNex 配置运行状态，并可一键切换六个地区 Smart 组的倍率权重档位。配合 [SurgeNex](https://github.com/Nexhk/SurgeNex) 主配置使用。
+Surge 信息面板模块（适配 Surge 6 及以上），一屏看清 SurgeNex 配置运行状态，并可一键切换六个地区 Smart 组的倍率权重档位。配合 [SurgeNex](https://github.com/Nexhk/SurgeNex) 主配置使用。
 
 ## 显示内容
 
