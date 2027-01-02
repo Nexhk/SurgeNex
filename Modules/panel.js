@@ -1,9 +1,9 @@
-// SurgeNex 状态面板 v5：版本/规则同步/资源健康/六地区选点倍率
+// SurgeNex 状态面板 v6：版本/规则同步/资源健康/六地区选点倍率
 // 选点走 /v1/policy_groups/select（smart 组实测可读）；单项失败降级不拖垮整面板
 const LOCAL_VERSION = '1.2.1';
 const GROUPS = ['香港节点','美国节点','日本节点','台湾节点','韩国节点','狮城节点'];
 function weight(name){
-  const m = name.match(/(?<![.\d])(\d+(?:\.\d+)?)\s*[xX×]/) || name.match(/[xX×](\d+(?:\.\d+)?)(?![\d.])/);
+  const m = name.match(/(?<![A-Za-z.\d])(\d+(?:\.\d+)?)\s*[xX×]/) || name.match(/[xX×](\d+(?:\.\d+)?)(?![\d.])/) || name.match(/\|\s*(0\.\d+)$/);
   if(!m) return '无倍率';
   const v = parseFloat(m[1]);
   const w = v<1?0.7 : v<2?1.3 : v<3?2 : 3;
