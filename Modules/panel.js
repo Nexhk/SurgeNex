@@ -2,7 +2,7 @@
 const LOCAL_VERSION = '1.2.1';
 const GROUPS = ['香港节点','美国节点','日本节点','台湾节点','韩国节点','狮城节点'];
 function weight(name){
-  const m = name.match(/(?<![.\d])(\d+(?:\.\d+)?)\s*[xX×]/);
+  const m = name.match(/(?<![.\d])(\d+(?:\.\d+)?)\s*[xX×]/) || name.match(/[xX×](\d+(?:\.\d+)?)(?![\d.])/);
   if(!m) return '无倍率';
   const v = parseFloat(m[1]);
   const w = v<1?0.7 : v<2?1.3 : v<3?2 : 3;
