@@ -104,3 +104,17 @@ node scripts/surgenex-check.cjs
 | Surge 启动报错/策略组消失 | 配置解析失败，先看报错行；改配置后务必重启验证 |
 | 去广告不生效 | skk 两行是否被注释；模块是否启用 |
 | AI 站走错地区 | AIGC 组选择是否为美国/狮城/日本 |
+
+## 诊断工具
+
+本地运行，不上传订阅与配置：
+
+```bash
+# 路由解释：域名命中哪条规则、走哪个策略（静态判断，不含模块与 Smart 选点）
+node scripts/surgenex-check.cjs --explain=api.openai.com
+
+# 节点体检：把订阅节点名逐行存成文件，看地区识别与空组
+node scripts/surgenex-check.cjs --nodes=nodes.txt
+```
+
+版本要求：基础功能 Surge 6；Smart 站点记忆增强需 iOS 6.1.0 / Mac 6.13.0 起，低版本不影响分流本身。
