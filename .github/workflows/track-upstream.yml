@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: sync-rules
+  cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -21,7 +24,7 @@ jobs:
         id: extra
         continue-on-error: true
         run: python3 scripts/sync-extra.py
-      - name: Routing regression tests (report only)
+      - name: Routing regression tests (gate)
         id: check
         continue-on-error: true
         run: node scripts/surgenex-check.cjs
@@ -41,16 +44,17 @@ jobs:
             echo ""
             echo "- AIGC sync: ${{ steps.aigc.outcome }}"
             echo "- Unbreak/GitHub sync: ${{ steps.extra.outcome }}"
-            echo "- Regression tests: ${{ steps.check.outcome }} (report only)"
+            echo "- Regression tests: ${{ steps.check.outcome }} (gate: commit only on pass)"
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Commit changes
+        if: steps.check.outcome == 'success'
         run: |
           git config user.name "surgenex-bot"
           git config user.email "actions@github.com"
           git add Rules/AIGC.list Rules/Unbreak.list Rules/GitHub.list
           if ! git diff --cached --quiet; then git commit -m "Sync rules"; git push; fi
-      - name: Fail if any sync failed
-        if: steps.aigc.outcome == 'failure' || steps.extra.outcome == 'failure'
+      - name: Fail if any sync or check failed
+        if: steps.aigc.outcome == 'failure' || steps.extra.outcome == 'failure' || steps.check.outcome == 'failure'
         run: |
-          echo "Partial sync failure: AIGC=${{ steps.aigc.outcome }} extra=${{ steps.extra.outcome }} (failed rulesets kept previous version)"
+          echo "Failure: AIGC=${{ steps.aigc.outcome }} extra=${{ steps.extra.outcome }} check=${{ steps.check.outcome }} (no commit on check failure; failed rulesets kept previous version)"
           exit 1
