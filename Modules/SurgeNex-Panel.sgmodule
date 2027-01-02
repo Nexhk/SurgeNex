@@ -1,10 +1,13 @@
-#!name=SurgeNex 状态面板
+#!name=SurgeNex 状态面板 + 倍率智选
 #!category=SurgeNex
-#!desc=配置版本/规则同步时间/六地区选点与倍率权重一屏汇总
+#!desc=保留版本/规则/地区状态面板，新增省流、均衡、冲刺倍率模式脚本；面板会本地读取 Proxy Group 配置以识别当前档位，不会外发
 #!icon=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/icons/SurgeNex.png
 
 [Panel]
-SurgeNex = script-name=SurgeNexPanel, update-interval=3600
+SurgeNex = script-name=SurgeNexPanel,update-interval=3600
 
 [Script]
-SurgeNexPanel = type=generic, timeout=10, script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/panel.js?v=6
+SurgeNexPanel = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/panel.js?v=7
+SurgeNex倍率省流 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/multiplier-mode.js?v=1,argument=省流
+SurgeNex倍率均衡 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/multiplier-mode.js?v=1,argument=均衡
+SurgeNex倍率冲刺 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/multiplier-mode.js?v=1,argument=冲刺
