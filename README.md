@@ -60,10 +60,27 @@
 
 倍率感知选路的思路源自 [shangrenxi](https://github.com/shangrenxi) 的配置。
 
+上表是默认的「均衡」档。装上可选模块「状态面板 + 倍率智选」后，可在策略组页一键切换三档：**省流**（0.x 权重 0.45，强力偏向低倍率）、**均衡**（默认）、**冲刺**（权重全拉平为 1，延迟主导）。4 倍及以上节点三档都过滤。详见 [倍率智选说明](Modules/SurgeNex-Panel.md#倍率智选三档)。
+
 ## 可选模块
 
-- [SurgeNex 状态面板](Modules/SurgeNex-Panel.md)：当前/最新版本、规则同步时间、规则资源健康、六地区选点与倍率权重一屏汇总。
-- [Surge Probe](https://github.com/Nexhk/SurgeProbe)：独立项目。节点黑洞检测（空响应/超时/状态异常）+ 一键临时避让 + 本地网页面板（Safari 打开 `http://surge-probe.invalid/`）。无 MITM、无 http-api 密钥、不监听端口。
+模块由用户通过 URL 自行安装、自行卸载，不合并进主配置。
+
+### 状态面板 + 倍率智选
+
+一屏看清配置运行状态：当前/最新版本、规则同步时间、规则资源健康、六地区选点与倍率权重、当前倍率档。策略组页另有「倍率 · 省流/均衡/冲刺」三张卡，点刷新一键切换六个地区 Smart 组的倍率权重，带 revision 校验与写后验证。
+
+安装（Surge「模块 → 从 URL 安装模块」）：
+
+```
+https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/SurgeNex-Panel.sgmodule
+```
+
+三档权重表、切换机制与注意事项见 [详细说明](Modules/SurgeNex-Panel.md)。
+
+### Surge Probe
+
+独立项目。节点黑洞检测（空响应/超时/状态异常）+ 一键临时避让 + 本地网页面板（Safari 打开 `http://surge-probe.invalid/`）。无 MITM、无 http-api 密钥、不监听端口。安装与说明见 [SurgeProbe 仓库](https://github.com/Nexhk/SurgeProbe)。
 
 ## 升级与维护
 
