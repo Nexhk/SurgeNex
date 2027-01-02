@@ -23,7 +23,7 @@ summary{font-weight:600;cursor:pointer}
 <body>
 <main>
 <h1>SurgeNex</h1>
-<p class="sub">𝑀𝑎𝑡𝑐ℎ · Surge 6 一键部署</p>
+<p class="sub">让节点倍率参与自动选路<br>六地区 Smart · 省流 / 均衡 / 冲刺 · Surge 6</p>
 <p class="sub small">请在 Safari 中打开本页（应用内浏览器无法唤起 Surge）。订阅自动填入需 iOS 6.1.0+ / Mac 6.11.0+。订阅地址只填在你自己的 Surge 里，不经过任何第三方服务器。</p>
 
 <div class="step">
@@ -47,16 +47,28 @@ summary{font-weight:600;cursor:pointer}
 <p>使用 HTTPS 重写或去广告模块时：Surge 内生成 MITM 证书，在系统设置中信任并开启 MITM，然后启动 Surge。</p>
 </div>
 
+<div class="step">
+<h2>推荐增强 · 倍率智选</h2>
+<p>倍率档会调整 Smart 对不同倍率节点的偏好，实际选点仍由 Surge Smart 结合节点表现决定。省流强力偏向低倍率、均衡日常默认、冲刺让延迟主导；4 倍及以上节点三档都过滤。状态面板一屏看版本、规则同步与六地区选点。</p>
+<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Panel.sgmodule">安装状态面板 + 倍率智选模块</a>
+<p class="small">按钮没反应？复制模块 URL，在 Surge 中选「从 URL 安装」：<code>https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/SurgeNex-Panel.sgmodule</code></p>
+<p class="small"><a href="https://github.com/Nexhk/SurgeNex/blob/main/Modules/SurgeNex-Panel.md">查看三档权重与原理</a></p>
+</div>
+
+<div class="step">
+<h2>推荐增强 · Surge Probe</h2>
+<p>节点黑洞检测 + 一键临时避让 + 本地网页面板，无 MITM、无密钥、不监听端口。</p>
+<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeProbe%2Fmain%2FSurgeProbe.sgmodule">安装 Surge Probe 模块</a>
+<p class="small">按钮没反应？复制模块 URL，在 Surge 中选「从 URL 安装」：<code>https://raw.githubusercontent.com/Nexhk/SurgeProbe/main/SurgeProbe.sgmodule</code></p>
+<p class="small"><a href="https://github.com/Nexhk/SurgeProbe">查看 SurgeProbe 仓库</a></p>
+</div>
+
 <details>
-<summary>高级功能</summary>
+<summary>进阶配置</summary>
 <p><strong>自定义分流</strong>：有自己的规则清单（直连/代理/美国）时安装自定义分流模块，参数 <code>规则地址</code> 填清单基础地址，清单目录需含 direct.list / us.list / proxy.list。</p>
 <a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Custom.sgmodule">一键安装自定义分流模块</a>
 <p><strong>Tailscale / MCP</strong>：主配置 [General] 末尾备好注释模板，取消注释填自己的 HTTP API 密钥或 Tailscale auth-key 即用，默认关闭。</p>
 <p><strong>旧版升级</strong>：主配置 [Proxy Group] 下需含 <code># SURGENEX-SUBSCRIPTION-TARGET</code> 标记，否则订阅自动填入会被拒绝；旧版请手动补标记或重新导入最新版主配置。</p>
-<p><strong>状态面板 + 倍率智选</strong>：策略组页一屏看版本/规则同步/六地区选点倍率；省流、均衡、冲刺三档一键切换倍率权重。详细说明见<a href="https://github.com/Nexhk/SurgeNex/blob/main/Modules/SurgeNex-Panel.md">模块说明</a>。</p>
-<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeNex%2Fmain%2FModules%2FSurgeNex-Panel.sgmodule">一键安装状态面板模块</a>
-<p><strong>Surge Probe</strong>：节点黑洞检测 + 一键临时避让 + 本地网页面板，无 MITM、无密钥、不监听端口。详细说明见<a href="https://github.com/Nexhk/SurgeProbe">SurgeProbe 仓库</a>。</p>
-<a class="btn" href="surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FNexhk%2FSurgeProbe%2Fmain%2FSurgeProbe.sgmodule">一键安装 Surge Probe</a>
 <p><strong>推荐模块</strong>：去广告等第三方模块见<a href="https://github.com/Nexhk/SurgeNex">项目介绍</a>，自行用 URL 安装。</p>
 </details>
 
