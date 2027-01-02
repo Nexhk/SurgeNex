@@ -46,9 +46,7 @@
 ## 可选模块
 
 - [SurgeNex 状态面板](https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/SurgeNex-Panel.sgmodule)：当前/最新版本、规则同步时间、规则资源健康、六地区选点与倍率权重一屏汇总。
-- [Surge Probe](https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/SurgeProbe.sgmodule)：节点黑洞检测（空响应/超时/状态异常）+ 一键临时避让 + 本地网页面板（Safari 打开 `http://surge-probe.invalid/`）。无 MITM、无 http-api 密钥、不监听端口。
-
-<img src="images/surge-probe.png" width="360" alt="Surge Probe 网页面板（节点名已打码）">
+- [Surge Probe](https://github.com/Nexhk/SurgeProbe)：独立项目。节点黑洞检测（空响应/超时/状态异常）+ 一键临时避让 + 本地网页面板（Safari 打开 `http://surge-probe.invalid/`）。无 MITM、无 http-api 密钥、不监听端口。
 
 ## 升级与维护
 
