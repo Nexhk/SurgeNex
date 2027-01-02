@@ -43,6 +43,13 @@
 
 六个地区组按节点名称识别香港、美国、日本、台湾、韩国和新加坡（狮城）。Smart 在组内选择节点，优先考虑低倍率节点，过滤名称中能识别出的 4 倍及以上节点。切换服务组的选择后，Surge 会记住选择。
 
+## 可选模块
+
+- [SurgeNex 状态面板](https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/SurgeNex-Panel.sgmodule)：当前/最新版本、规则同步时间、规则资源健康、六地区选点与倍率权重一屏汇总。
+- [Surge Probe](https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/SurgeProbe.sgmodule)：节点黑洞检测（空响应/超时/状态异常）+ 一键临时避让 + 本地网页面板（Safari 打开 `http://surge-probe.invalid/`）。无 MITM、无 http-api 密钥、不监听端口。
+
+<img src="images/surge-probe.png" width="360" alt="Surge Probe 网页面板（节点名已打码）">
+
 ## 升级与维护
 
 **主配置独立维护。** 更新前先备份当前配置，保留本机订阅、MITM 证书、模块参数及 Tailscale、MCP 设置。规则集更新不会替换本机主配置。
