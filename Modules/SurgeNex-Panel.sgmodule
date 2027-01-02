@@ -7,4 +7,4 @@
 SurgeNex = script-name=SurgeNexPanel, update-interval=3600
 
 [Script]
-SurgeNexPanel = type=generic, timeout=10, script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/panel.js?v=4
+SurgeNexPanel = type=generic, timeout=10, script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/panel.js?v=5
