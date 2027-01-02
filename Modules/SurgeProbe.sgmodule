@@ -1,0 +1,23 @@
+#!name = Surge Probe
+#!desc = 节点黑洞检测 + 一键临时避让 + Surge 信息面板 + 本地网页面板（http://surge-probe.invalid/）。纯 HTTP 本地响应，无需 MITM 证书、无需 HTTP API 密钥、不监听端口。
+#!author = Surge Probe
+#!date = 2027-01-02
+#!version = 1.0.0
+#!category = 网络工具
+#!arguments = Targets:"ip.net.coffee=https://ip.net.coffee/;ChatGPT=https://chatgpt.com/cdn-cgi/trace;Google=https://www.google.com/generate_204",Timeout:4,MaxNodes:12,Groups:"节点",AutoCheck:0,AutoInterval:30
+#!arguments-desc = Targets：自定义检测目标，格式 名称=URL，多个用 ; 分隔（默认内置 ip.net.coffee / ChatGPT / Google，可直接启用）。Timeout：单个目标探测超时秒数 1–10（默认 4）。MaxNodes：单次最多检测节点数 1–24（默认 12）。Groups：只显示名称包含这些词的策略组，多个用 | 分隔（默认匹配含「节点」的策略组，想看全部可填 * 或留空）。AutoCheck：设为 1 开启后台自动巡检（默认 0 关闭）。AutoInterval：自动巡检最小间隔分钟数 5–1440（默认 30）。在网页面板「设置」里保存的值会覆盖这里并存在本机，点「恢复默认」可清除。
+
+[Script]
+SurgeProbe.panel = type=generic, script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/surge-probe.js, timeout=15, argument=Targets="{{{Targets}}}"&Timeout="{{{Timeout}}}"&MaxNodes="{{{MaxNodes}}}"&Groups="{{{Groups}}}"&AutoCheck="{{{AutoCheck}}}"&AutoInterval="{{{AutoInterval}}}"
+SurgeProbe.web = type=http-request, pattern=^http://surge-probe\.invalid(?::80)?(?:[/?]|$), script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/surge-probe.js, requires-body=true, max-size=65536, timeout=70, argument=Targets="{{{Targets}}}"&Timeout="{{{Timeout}}}"&MaxNodes="{{{MaxNodes}}}"&Groups="{{{Groups}}}"&AutoCheck="{{{AutoCheck}}}"&AutoInterval="{{{AutoInterval}}}"
+SurgeProbe.cron = type=cron, cronexp="0 * * * *", script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/surge-probe.js, timeout=50, argument=Targets="{{{Targets}}}"&Timeout="{{{Timeout}}}"&MaxNodes="{{{MaxNodes}}}"&Groups="{{{Groups}}}"&AutoCheck="{{{AutoCheck}}}"&AutoInterval="{{{AutoInterval}}}"
+SurgeProbe.event = type=event, event-name=network-changed, script-path=https://raw.githubusercontent.com/Nexhk/SurgeNex/main/Modules/surge-probe.js, timeout=50, argument=Targets="{{{Targets}}}"&Timeout="{{{Timeout}}}"&MaxNodes="{{{MaxNodes}}}"&Groups="{{{Groups}}}"&AutoCheck="{{{AutoCheck}}}"&AutoInterval="{{{AutoInterval}}}"
+
+[Panel]
+SurgeProbe = title="Surge Probe", content="点刷新查看速度与避让状态\n网页面板: http://surge-probe.invalid/", style=info, script-name=SurgeProbe.panel, update-interval=20
+
+[Host]
+# 不存在的保留域名（RFC 2606）映射到不可路由的文档地址（RFC 5737）；
+# 请求在 Surge HTTP 引擎里被 http-request 脚本直接应答，不会真的连接这个 IP。
+# 用 .invalid 而不是 .local：常见配置的 skip-proxy 含有 *.local，会跳过 Surge 代理。
+surge-probe.invalid = 192.0.2.1
