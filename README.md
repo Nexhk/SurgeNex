@@ -94,27 +94,3 @@ node scripts/surgenex-check.cjs
 感谢 [Rabbit-Spec](https://github.com/Rabbit-Spec/Surge) 的配置与分流规则、[墨鱼](https://github.com/ddgksf2013) 的 AI、Unbreak 和 GitHub 规则、[Sukka](https://github.com/SukkaW/Surge) 的拦截与 CDN 规则，以及 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script) 的微信规则。原始配置和规则版权归各自作者所有。
 
 本项目用于个人备份与学习研究，请勿用于商业或非法用途。使用前请自行评估适用性及风险。
-
-## 故障排查
-
-| 现象 | 检查 |
-|---|---|
-| 地区组没有节点 | 节点名是否含地区词/国旗；订阅是否拉取成功（外部资源页看状态） |
-| 订阅填入没生效 | 模块参数是否保存；订阅地址是否可达（HTTP 仅建议局域网自建 Sub-Store，公网订阅请用 HTTPS 并确认域名可信） |
-| Surge 启动报错/策略组消失 | 配置解析失败，先看报错行；改配置后务必重启验证 |
-| 去广告不生效 | skk 两行是否被注释；模块是否启用 |
-| AI 站走错地区 | AIGC 组选择是否为美国/狮城/日本 |
-
-## 诊断工具
-
-本地运行，不上传订阅与配置：
-
-```bash
-# 路由解释：域名命中哪条规则、走哪个策略（静态判断，不含模块与 Smart 选点）
-node scripts/surgenex-check.cjs --explain=api.openai.com
-
-# 节点体检：把订阅节点名逐行存成文件，看地区识别与空组
-node scripts/surgenex-check.cjs --nodes=nodes.txt
-```
-
-版本要求：基础功能 Surge 6；Smart 站点记忆增强需 iOS 6.1.0 / Mac 6.13.0 起，低版本不影响分流本身。
