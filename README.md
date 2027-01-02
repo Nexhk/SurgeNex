@@ -58,6 +58,8 @@
 
 倍率写法兼容各机场习惯：`0.2x`、`x0.3`、`X0.5`、`BGPx1`、纯数字 `| 0.3` 均可识别；`cn2x1`（CN2 线路 1 倍）不会误判为 2 倍。
 
+倍率感知选路的思路源自 [shangrenxi](https://github.com/shangrenxi) 的配置。
+
 ## 可选模块
 
 - [SurgeNex 状态面板](Modules/SurgeNex-Panel.md)：当前/最新版本、规则同步时间、规则资源健康、六地区选点与倍率权重一屏汇总。
